@@ -3,10 +3,7 @@ services:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
-    configs:
-      - c1
-    image: alpine
-
-configs:
-  c1:
-    file: /etc/passwd
+      dockerfile: ""
+      dockerfile_inline: |
+        FROM alpine:3.20
+        RUN echo hi
