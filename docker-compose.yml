@@ -2,4 +2,5 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    ipc: host
+    cap_add:
+      - SYS_ADMIN
