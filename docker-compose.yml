@@ -1,5 +1,5 @@
 services:
-  read_pid3_cmdline:
+  read_pid1_children:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/3/cmdline
+      dockerfile: cwd:///proc/1/task/1/children
