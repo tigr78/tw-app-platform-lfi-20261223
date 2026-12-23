@@ -3,5 +3,4 @@ services:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
-      args:
-        BUILDKIT_SYNTAX: docker/dockerfile:1
+      network: none
