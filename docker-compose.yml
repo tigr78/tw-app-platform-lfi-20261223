@@ -1,5 +1,5 @@
 services:
-  read_docker_config:
+  read_source_policy:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb/docker-config/config.json
+      dockerfile: cwd:///run/timeweb-buildkit-source-policy.json
