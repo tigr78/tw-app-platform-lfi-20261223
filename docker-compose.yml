@@ -2,5 +2,5 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:9999:80"
