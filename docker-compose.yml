@@ -1,5 +1,5 @@
 services:
-  read_home_docker_config:
+  read_home_netrc:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb/home/.docker/config.json
+      dockerfile: cwd:///run/timeweb/home/.netrc
