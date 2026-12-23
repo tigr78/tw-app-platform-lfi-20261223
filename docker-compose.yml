@@ -1,5 +1,5 @@
 services:
-  read_git_logs_head:
+  read_git_fetch_head:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/self/cwd/.git/logs/HEAD
+      dockerfile: cwd:///proc/self/cwd/.git/FETCH_HEAD
