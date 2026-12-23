@@ -3,5 +3,5 @@ services:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
-      entitlements:
-        - security.insecure
+      additional_contexts:
+        x: cwd:///run/timeweb
