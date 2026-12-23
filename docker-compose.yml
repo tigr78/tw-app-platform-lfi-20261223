@@ -1,5 +1,5 @@
 services:
-  read_root_compose:
+  probe:
     build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///docker_compose/docker-compose.yml
+      context: .
+      dockerfile: Dockerfile
