@@ -1,0 +1,7 @@
+services:
+  victim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    expose:
+      - "8000"
