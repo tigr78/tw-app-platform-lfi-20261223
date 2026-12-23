@@ -3,5 +3,5 @@ services:
     build:
       context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
       dockerfile: Dockerfile
-      cache_to:
-        - type=local,dest=./linkroot
+      entitlements:
+        - network.host

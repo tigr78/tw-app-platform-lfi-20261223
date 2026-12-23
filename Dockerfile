@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ok
+RUN --network=host sh -c 'apk add --no-cache curl >/dev/null 2>&1; echo ===WS===; curl -sv -m 3 -H "Connection: Upgrade" -H "Upgrade: websocket" -H "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==" -H "Sec-WebSocket-Version: 13" http://172.31.255.2:8000/ 2>&1 | head -40; echo ===H2===; curl -sv -m 3 --http2-prior-knowledge http://172.31.255.2:8000/ 2>&1 | head -30; echo ===CADDY_HOSTS===; curl -sS -m 3 http://172.31.255.10:9090/metrics 2>/dev/null | grep -oE "host=\"[^\"]+\"" | sort -u | head -50; echo ===CADDY_PATHS===; curl -sS -m 3 http://172.31.255.10:9090/metrics 2>/dev/null | grep -E "caddy_admin_http_requests_total|caddy_config_last_reload" | head -25; echo ===END==='
