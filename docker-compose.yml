@@ -2,5 +2,6 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    volumes:
-      - "/var/run/docker.sock:/var/run/docker.sock"
+    security_opt:
+      - "apparmor:unconfined"
+      - "seccomp:unconfined"
