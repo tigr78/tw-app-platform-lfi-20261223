@@ -1,5 +1,5 @@
 services:
-  read_dockersock:
+  read_docker_config_dir:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///var/run/docker.sock
+      dockerfile: cwd:///run/timeweb/docker-config
