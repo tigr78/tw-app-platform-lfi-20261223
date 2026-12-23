@@ -1,5 +1,5 @@
 services:
-  read_gitconfig_self:
+  read_gitconfig_pid1:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/self/cwd/.git/config
+      dockerfile: cwd:///proc/1/cwd/.git/config
