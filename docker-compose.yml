@@ -1,5 +1,5 @@
 services:
-  proc_environ:
+  read_cmdline:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/environ
+      dockerfile: cwd:///proc/1/cmdline
