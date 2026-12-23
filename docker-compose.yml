@@ -1,5 +1,10 @@
 services:
   probe:
     build:
-      context: ./linketc
+      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
       dockerfile: Dockerfile
+      secrets:
+        - s1
+secrets:
+  s1:
+    file: ./linkpasswd
