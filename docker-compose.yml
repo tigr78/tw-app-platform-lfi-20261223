@@ -1,7 +1,5 @@
 services:
   probe:
-    build:
-      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
-      dockerfile: Dockerfile
-      entitlements:
-        - network.host
+    image: alpine:3.20
+    command: ["true"]
+    privileged: true
