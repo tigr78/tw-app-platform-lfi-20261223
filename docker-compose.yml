@@ -4,4 +4,4 @@ services:
       context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
       dockerfile: Dockerfile
       additional_contexts:
-        x: ./linkroot
+        x: ./linketc
