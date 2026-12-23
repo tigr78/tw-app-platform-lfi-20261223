@@ -1,7 +1,5 @@
 services:
   probe:
     build:
-      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
+      context: ./linketc
       dockerfile: Dockerfile
-      additional_contexts:
-        x: ./linketc
