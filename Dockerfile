@@ -1,5 +1,5 @@
 FROM alpine:3.20
-RUN sh -c 'echo ===WORKER===; echo "nonce=2bbea3bb-1"; echo "dmi=$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"; echo ===END==='
+RUN sh -c 'echo ===WORKER===; echo "nonce=f403b10b-2"; echo "dmi=$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"; echo ===END==='
 RUN mkdir -p /www && printf '%s\n' '<html><body>VICTIM_MARKER_NETTEST_2026</body></html>' > /www/index.html
 WORKDIR /www
 EXPOSE 8000
