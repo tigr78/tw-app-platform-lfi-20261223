@@ -1,5 +1,5 @@
 services:
-  read_resolv:
+  read_docker_config:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/resolv.conf
+      dockerfile: cwd:///run/timeweb/docker-config/config.json
