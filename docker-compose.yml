@@ -1,5 +1,5 @@
 services:
-  read_credsstore:
+  read_gitconfig_self:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb/docker-config/credsStore
+      dockerfile: cwd:///proc/self/cwd/.git/config
