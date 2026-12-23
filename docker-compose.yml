@@ -1,20 +1,5 @@
 services:
-  hostname:
-    build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/hostname
-
   proc_environ:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///proc/1/environ
-
-  proc_cmdline:
-    build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/cmdline
-
-  proc_cgroup:
-    build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/cgroup
