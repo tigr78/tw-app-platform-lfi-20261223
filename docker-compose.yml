@@ -2,6 +2,4 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    security_opt:
-      - "apparmor:unconfined"
-      - "seccomp:unconfined"
+    userns_mode: host
