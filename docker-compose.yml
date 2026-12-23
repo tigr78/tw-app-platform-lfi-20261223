@@ -1,5 +1,5 @@
 services:
-  read_docker_daemon:
+  read_home_docker_config:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/docker/daemon.json
+      dockerfile: cwd:///run/timeweb/home/.docker/config.json
