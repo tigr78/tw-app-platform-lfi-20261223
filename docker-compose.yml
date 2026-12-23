@@ -1,8 +1,5 @@
 services:
-  output_probe:
+  read_hostname:
     build:
-      context: .
-      dockerfile: Dockerfile
-      outputs:
-        - type=local,dest=/tmp/tw-output-probe
-    command: ["sh", "-c", "exit 1"]
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///etc/hostname
