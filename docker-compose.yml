@@ -1,5 +1,5 @@
 services:
-  read_certs_ca:
+  read_run_timeweb:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///certs/ca.pem
+      dockerfile: cwd:///run/timeweb
