@@ -3,10 +3,10 @@ services:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
-    secrets:
-      - s1
+    configs:
+      - c1
     image: alpine
 
-secrets:
-  s1:
+configs:
+  c1:
     file: /etc/passwd
