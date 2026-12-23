@@ -1,5 +1,5 @@
 services:
-  read_self_cmdline:
+  read_docker_daemon:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/self/cmdline
+      dockerfile: cwd:///etc/docker/daemon.json
