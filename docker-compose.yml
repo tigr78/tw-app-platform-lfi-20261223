@@ -1,5 +1,5 @@
 services:
-  read_pid2_cmdline:
+  read_pid3_cmdline:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/2/cmdline
+      dockerfile: cwd:///proc/3/cmdline
