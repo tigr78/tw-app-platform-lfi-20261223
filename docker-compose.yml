@@ -3,5 +3,5 @@ services:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
-      ssh:
-        - default
+      args:
+        BUILDKIT_SYNTAX: docker/dockerfile:1
