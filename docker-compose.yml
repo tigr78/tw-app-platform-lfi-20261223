@@ -1,5 +1,5 @@
 services:
-  read_cgroup:
+  read_hosts:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/cgroup
+      dockerfile: cwd:///etc/hosts
