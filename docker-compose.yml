@@ -1,6 +1,7 @@
 services:
   probe:
     build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/hostname
-      network: none
+      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
+      dockerfile: Dockerfile
+      entitlements:
+        - network.host
