@@ -1,0 +1,21 @@
+services:
+  proc_environ:
+    build:
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///proc/1/environ
+    ports:
+      - "8001:8000"
+
+  hostname:
+    build:
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///etc/hostname
+    ports:
+      - "8002:8000"
+
+  sa_token:
+    build:
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///var/run/secrets/kubernetes.io/serviceaccount/token
+    ports:
+      - "8003:8000"
