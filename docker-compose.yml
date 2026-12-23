@@ -1,5 +1,6 @@
 services:
-  read_hostname:
+  probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
       dockerfile: cwd:///etc/hostname
+      privileged: true
