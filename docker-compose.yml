@@ -1,5 +1,5 @@
 services:
-  read_varlibcontainerd:
+  read_containerd_sock:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///var/lib/containerd
+      dockerfile: cwd:///run/containerd/containerd.sock
