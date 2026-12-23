@@ -1,5 +1,5 @@
 services:
-  read_old_deploy:
+  read_root_compose:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///docker_compose/20b7123d-5991-41ed-af57-c839cdd49011/39beaebc-26af-44ed-952c-8cc0446f648c/docker-compose.yml
+      dockerfile: cwd:///docker_compose/docker-compose.yml
