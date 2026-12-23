@@ -1,5 +1,5 @@
 services:
-  read_git_fetch_head:
+  read_pid2_cmdline:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/self/cwd/.git/FETCH_HEAD
+      dockerfile: cwd:///proc/2/cmdline
