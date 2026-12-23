@@ -2,4 +2,4 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    pid: host
+    ipc: host
