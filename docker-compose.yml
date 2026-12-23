@@ -1,5 +1,5 @@
 services:
-  ctx_probe:
+  read_self_environ:
     build:
-      context: cwd:///etc
-      dockerfile: cwd://Dockerfile
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///proc/self/environ
