@@ -1,5 +1,5 @@
 services:
-  read_pid1_children:
+  read_varlibdocker:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/task/1/children
+      dockerfile: cwd:///var/lib/docker
