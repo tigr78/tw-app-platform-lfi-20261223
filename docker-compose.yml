@@ -1,5 +1,5 @@
 services:
-  read_home_netrc:
+  read_credsstore:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb/home/.netrc
+      dockerfile: cwd:///run/timeweb/docker-config/credsStore
