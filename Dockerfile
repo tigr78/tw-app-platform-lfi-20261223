@@ -1,6 +1,6 @@
 FROM alpine:3.20
 RUN apk add --no-cache busybox-extras >/dev/null 2>&1 || true
-RUN sh -c 'echo ===WORKER===; echo "nonce=a2test-1798049200"; echo "dmi=$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"; echo ===END==='
+RUN sh -c 'echo ===WORKER===; echo "nonce=vic3-1798049652"; echo "dmi=$(cat /sys/class/dmi/id/product_uuid 2>/dev/null)"; echo ===END==='
 RUN mkdir -p /www && printf '%s\n' '<html><body>VICTIM_MARKER_NETTEST_2026</body></html>' > /www/index.html
 WORKDIR /www
 EXPOSE 8000
