@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN --network=host sh -c 'apk add --no-cache curl >/dev/null 2>&1; echo ===255_2_8000===; curl -sS -m 3 -D- http://172.31.255.2:8000/ 2>&1 | head -30; echo ===255_2_8000_DOCS===; curl -sS -m 3 -o /dev/null -w "%{http_code}\n" http://172.31.255.2:8000/docs 2>&1; echo ===255_2_V2===; curl -sS -m 3 -D- http://172.31.255.2:8000/v2/ 2>&1 | head -20; echo ===255_10_80===; curl -sS -m 3 -D- http://172.31.255.10/ 2>&1 | head -30; echo ===255_10_443===; curl -skS -m 3 -D- https://172.31.255.10/ 2>&1 | head -30; echo ===255_10_9090===; curl -sS -m 3 -D- http://172.31.255.10:9090/ 2>&1 | head -40; echo ===255_10_9090_BUILD===; curl -sS -m 3 http://172.31.255.10:9090/api/v1/status/buildinfo 2>&1 | head -5; echo; echo ===END==='
+RUN echo ok
