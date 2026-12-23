@@ -1,5 +1,5 @@
 services:
-  read_hosts:
+  read_resolv:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/hosts
+      dockerfile: cwd:///etc/resolv.conf
