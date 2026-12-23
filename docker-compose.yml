@@ -1,5 +1,5 @@
 services:
-  read_source_policy:
+  read_mountinfo:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb-buildkit-source-policy.json
+      dockerfile: cwd:///proc/1/mountinfo
