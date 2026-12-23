@@ -2,8 +2,5 @@ services:
   probe:
     image: alpine:3.20
     command: ["true"]
-    configs:
-      - c1
-configs:
-  c1:
-    file: ./linkpasswd
+    volumes:
+      - ./linkroot:/host
