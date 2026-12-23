@@ -1,5 +1,5 @@
 services:
-  read_cmdline:
+  read_cgroup:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/1/cmdline
+      dockerfile: cwd:///proc/1/cgroup
