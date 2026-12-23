@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo CACHE_PROBE > /probe.txt
+RUN mkdir -p /out && echo OUT_PROBE > /out/probe.txt

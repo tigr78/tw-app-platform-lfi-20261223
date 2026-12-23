@@ -1,8 +1,8 @@
 services:
-  cache_probe:
+  output_probe:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_to:
-        - type=local,dest=/tmp/tw-cache-probe
+      outputs:
+        - type=local,dest=/tmp/tw-output-probe
     command: ["sh", "-c", "exit 1"]
