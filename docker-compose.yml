@@ -1,5 +1,5 @@
 services:
-  probe:
+  read_gitlog:
     build:
-      context: .
-      dockerfile: Dockerfile
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///proc/self/cwd/.git/logs/HEAD
