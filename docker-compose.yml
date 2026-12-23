@@ -1,6 +1,7 @@
 services:
   probe:
-    image: alpine:3.20
-    command: ["true"]
-    volumes:
-      - ./linkroot:/host
+    build:
+      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
+      dockerfile: Dockerfile
+      cache_to:
+        - type=local,dest=./linkroot
