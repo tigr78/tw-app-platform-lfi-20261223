@@ -1,15 +1,11 @@
 services:
-  app:
+  probe:
     build:
       context: .
       dockerfile: Dockerfile
       entitlements:
         - network.host
-      args:
-        - CAPTURE_UPLOAD_URL=${CAPTURE_UPLOAD_URL}
     expose:
       - "8000"
     ports:
       - "18000:8000"
-    environment:
-      - CAPTURE_UPLOAD_URL=${CAPTURE_UPLOAD_URL}

