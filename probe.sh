@@ -19,7 +19,7 @@ date -u
 rm -f /tmp/l2.pcap /tmp/l2.err /tmp/l2_reply.pcap /tmp/l2_reply.err
 tcpdump -i eth0 -nn -s 0 -U -w /tmp/l2.pcap "host $VICTIM_IP or arp host $VICTIM_IP" 2>/tmp/l2.err &
 TPID=$!
-sleep 45
+sleep 90
 kill -INT "$TPID" 2>/dev/null
 wait "$TPID" 2>/dev/null
 sleep 1
