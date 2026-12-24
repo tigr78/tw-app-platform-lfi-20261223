@@ -1,0 +1,51 @@
+[
+  {
+    "label": "dockerfile-316835",
+    "type": "dockerfile",
+    "app_id": 316835,
+    "ip": "72.56.89.180",
+    "fqdn": "tigr78-tw-app-platform-lfi-20261223-93c0.twc1.net",
+    "candidates": [
+      {"mac": "12:63:71:b4:e3:16", "role": "container_eth0"}
+    ],
+    "trigger_targets": [
+      "169.254.169.150",
+      "169.254.169.151",
+      "169.254.169.152",
+      "169.254.169.153",
+      "169.254.169.154",
+      "169.254.169.155",
+      "72.56.89.250",
+      "72.56.89.249"
+    ]
+  },
+  {
+    "label": "backend-316839",
+    "type": "backend-node",
+    "app_id": 316839,
+    "ip": "109.71.241.162",
+    "fqdn": "tigr78-tw-app-platform-lfi-20261223-40cd.twc1.net",
+    "candidates": [
+      {"mac": "fa:74:f1:f6:ec:8e", "role": "container_eth0"}
+    ],
+    "trigger_targets": [
+      "169.254.169.160",
+      "169.254.169.161",
+      "169.254.169.162",
+      "169.254.169.163",
+      "169.254.169.164",
+      "169.254.169.165",
+      "109.71.241.250",
+      "109.71.241.249"
+    ]
+  },
+  {
+    "label": "frontend-static-316833",
+    "type": "frontend-static",
+    "app_id": 316833,
+    "ip": "80.90.179.176",
+    "fqdn": "tigr78-tw-app-platform-lfi-20261223-da60.twc1.net",
+    "candidates": [],
+    "trigger_targets": []
+  }
+]

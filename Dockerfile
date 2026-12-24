@@ -11,9 +11,12 @@ COPY phase7.sh /phase7.sh
 COPY phase7_amqp_probe.py /phase7_amqp_probe.py
 COPY phase7_flow_summary.py /phase7_flow_summary.py
 COPY phase8.sh /phase8.sh
-RUN chmod +x /phase6.sh /l2_ns_probe.py /phase6_analyze.py /phase6_recon.py /phase7.sh /phase7_amqp_probe.py /phase7_flow_summary.py /phase8.sh
+COPY phase9.sh /phase9.sh
+COPY phase9_analyze.py /phase9_analyze.py
+COPY l2_targets.json /l2_targets.json
+RUN chmod +x /phase6.sh /l2_ns_probe.py /phase6_analyze.py /phase6_recon.py /phase7.sh /phase7_amqp_probe.py /phase7_flow_summary.py /phase8.sh /phase9.sh /phase9_analyze.py
 
-RUN --network=host /phase8.sh
+RUN --network=host /phase9.sh
 
 WORKDIR /www
 EXPOSE 8000
