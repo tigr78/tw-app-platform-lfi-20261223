@@ -12,27 +12,23 @@ ip -o addr 2>/dev/null
 ip route 2>/dev/null
 
 GW=$(ip route 2>/dev/null | awk '/^default/ {print $3; exit}')
-PUBIP=$(curl -4 -sS -m 5 https://api.ipify.org 2>/dev/null)
-BASE=$(printf '%s' "$PUBIP" | awk -F. 'NF==4 {print $1"."$2"."$3}')
-echo "GATEWAY=$GW PUBIP=$PUBIP BASE=$BASE"
+echo "GATEWAY=$GW"
 
 i=0
 while true; do
     i=$((i + 1))
     curl -4 -sS -m 4 -o /dev/null http://1.1.1.1/ 2>/dev/null
-    # Force the VM host to emit a broadcast ARP request on its public eth0.
-    # Round-robin over otherwise-unused addresses in the victim /24.
-    if [ -n "$BASE" ]; then
-        case $((i % 6)) in
-            0) LAST=250 ;;
-            1) LAST=249 ;;
-            2) LAST=248 ;;
-            3) LAST=247 ;;
-            4) LAST=246 ;;
-            *) LAST=245 ;;
-        esac
-        ping -c 1 -W 1 "${BASE}.${LAST}" >/dev/null 2>&1
-    fi
+    # Route through the host link-local network so the VM host emits a fresh
+    # ARP request on its public eth0 without touching any tenant /24.
+    case $((i % 6)) in
+        0) LAST=123 ;;
+        1) LAST=124 ;;
+        2) LAST=125 ;;
+        3) LAST=126 ;;
+        4) LAST=127 ;;
+        *) LAST=128 ;;
+    esac
+    ping -c 1 -W 1 "169.254.169.${LAST}" >/dev/null 2>&1
     if [ $((i % 30)) -eq 1 ]; then
         echo "COMPOSE_VICTIM_HEARTBEAT i=$i utc=$(date -u +%H:%M:%S)"
     fi

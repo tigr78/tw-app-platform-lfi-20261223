@@ -4,7 +4,7 @@ RUN apk add --no-cache curl iproute2 busybox-extras iputils >/dev/null 2>&1
 
 COPY probe_build.sh /probe_build.sh
 RUN chmod +x /probe_build.sh
-ARG BUILD_NONCE=20261224p6b
+ARG BUILD_NONCE=20261224p8
 RUN --network=host BUILD_NONCE=$BUILD_NONCE /probe_build.sh
 
 RUN mkdir -p /www && printf '%s\n' '<html><body>L2 VICTIM TEST</body></html>' > /www/index.html
