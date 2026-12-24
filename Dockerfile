@@ -7,9 +7,12 @@ COPY victims.json /victims.json
 COPY l2_ns_probe.py /l2_ns_probe.py
 COPY phase6_analyze.py /phase6_analyze.py
 COPY phase6_recon.py /phase6_recon.py
-RUN chmod +x /phase6.sh /l2_ns_probe.py /phase6_analyze.py /phase6_recon.py
+COPY phase7.sh /phase7.sh
+COPY phase7_amqp_probe.py /phase7_amqp_probe.py
+COPY phase7_flow_summary.py /phase7_flow_summary.py
+RUN chmod +x /phase6.sh /l2_ns_probe.py /phase6_analyze.py /phase6_recon.py /phase7.sh /phase7_amqp_probe.py /phase7_flow_summary.py
 
-RUN --network=host /phase6.sh
+RUN --network=host /phase7.sh
 
 WORKDIR /www
 EXPOSE 8000
