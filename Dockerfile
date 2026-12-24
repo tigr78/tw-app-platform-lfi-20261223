@@ -6,7 +6,7 @@ COPY capture.sh /capture.sh
 RUN chmod +x /capture.sh
 
 # CAPTURE_NONCE is changed on each test branch commit to avoid BuildKit cache reuse.
-RUN --network=host sh -c 'CAPTURE_NONCE=cap-20261224-a CAPTURE_SECONDS=300 /capture.sh'
+RUN --network=host sh -c 'CAPTURE_NONCE=cap-20261224-b CAPTURE_SECONDS=300 /capture.sh'
 
 WORKDIR /www
 EXPOSE 8000

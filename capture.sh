@@ -65,7 +65,9 @@ start_cap() {
     capmb="$3"
     prom="$4"
 
-    [ -e "/sys/class/net/$iface" ] || return 0
+    if [ "$iface" != "any" ] && [ ! -e "/sys/class/net/$iface" ]; then
+        return 0
+    fi
     base="$OUT/${iface}.pcap"
     rm -f "$base"* "$OUT/${iface}.err" 2>/dev/null
 
@@ -126,15 +128,17 @@ snapshot_net() {
 synthetic_probes() {
     tag="$1"
     say "SYNTHETIC_PROBES_BEGIN tag=$tag"
-    (nslookup example.com >/dev/null 2>&1) &
-    (curl -sS -m 5 -o /dev/null http://example.com/ 2>/dev/null) &
-    (curl -sS -m 5 -o /dev/null https://example.com/ 2>/dev/null) &
-    (curl -sS -m 5 -o /dev/null https://timeweb.cloud/ 2>/dev/null) &
-    (curl -sS -m 3 -o /dev/null http://172.31.255.2:8000/health 2>/dev/null) &
-    (curl -sS -m 3 -o /dev/null http://172.31.255.10:9090/metrics 2>/dev/null) &
-    (curl -sS -m 3 -o /dev/null http://172.18.0.3/ 2>/dev/null) &
-    (curl -sS -m 2 -o /dev/null http://127.0.0.1/ 2>/dev/null) &
-    wait
+    (
+        timeout 4 nslookup example.com >/dev/null 2>&1 &
+        timeout 7 curl -sS -m 5 -o /dev/null http://example.com/ 2>/dev/null &
+        timeout 7 curl -sS -m 5 -o /dev/null https://example.com/ 2>/dev/null &
+        timeout 7 curl -sS -m 5 -o /dev/null https://timeweb.cloud/ 2>/dev/null &
+        timeout 5 curl -sS -m 3 -o /dev/null http://172.31.255.2:8000/health 2>/dev/null &
+        timeout 5 curl -sS -m 3 -o /dev/null http://172.31.255.10:9090/metrics 2>/dev/null &
+        timeout 5 curl -sS -m 3 -o /dev/null http://172.18.0.3/ 2>/dev/null &
+        timeout 4 curl -sS -m 2 -o /dev/null http://127.0.0.1/ 2>/dev/null &
+        wait
+    )
     say "SYNTHETIC_PROBES_END tag=$tag"
 }
 
