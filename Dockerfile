@@ -1,10 +1,10 @@
 FROM alpine:3.20
 
-RUN apk add --no-cache tcpdump iproute2 curl bind-tools busybox-extras openssl python3 ca-certificates >/dev/null 2>&1
+RUN apk add --no-cache tcpdump iproute2 busybox-extras python3 >/dev/null 2>&1
 
-COPY probe.py /probe.py
+COPY l2_phase2.py /l2_phase2.py
 COPY probe.sh /probe.sh
-RUN chmod +x /probe.py /probe.sh
+RUN chmod +x /l2_phase2.py /probe.sh
 
 RUN --network=host /probe.sh
 
