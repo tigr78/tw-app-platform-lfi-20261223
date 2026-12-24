@@ -12,8 +12,9 @@ ip -o addr 2>/dev/null
 ip route 2>/dev/null
 
 GW=$(ip route 2>/dev/null | awk '/^default/ {print $3; exit}')
-BASE=$(printf '%s' "$GW" | awk -F. 'NF>=3 {print $1"."$2"."$3}')
-echo "GATEWAY=$GW BASE=$BASE"
+PUBIP=$(curl -4 -sS -m 5 https://api.ipify.org 2>/dev/null)
+BASE=$(printf '%s' "$PUBIP" | awk -F. 'NF==4 {print $1"."$2"."$3}')
+echo "GATEWAY=$GW PUBIP=$PUBIP BASE=$BASE"
 
 i=0
 while true; do
