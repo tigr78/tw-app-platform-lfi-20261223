@@ -7,6 +7,7 @@ httpd -p 8080 -h /www >/dev/null 2>&1
 echo "=== COMPOSE_VICTIM_START ==="
 date -u
 hostname
+echo -n "CONTAINER_MAC="; cat /sys/class/net/eth0/address 2>/dev/null; echo
 ip -o addr 2>/dev/null
 ip route 2>/dev/null
 
