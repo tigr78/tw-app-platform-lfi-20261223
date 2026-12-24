@@ -234,5 +234,28 @@ snapshot_net "$elapsed"
     echo "</ul></body></html>"
 } > /www/index.html 2>/dev/null
 
+if [ -n "$CAPTURE_UPLOAD_URL" ]; then
+    say "PCAP_ARCHIVE_BEGIN"
+    tar -C /www -czf /www/capture-bundle.tar.gz captures 2>/tmp/archive.err
+    rc=$?
+    size="$(wc -c < /www/capture-bundle.tar.gz 2>/dev/null | tr -d ' ')"
+    sha="$(sha256sum /www/capture-bundle.tar.gz 2>/dev/null | awk '{print $1}')"
+    say "PCAP_ARCHIVE rc=$rc size=$size sha256=$sha"
+    if [ "$rc" -eq 0 ] && [ -n "$size" ]; then
+        http="$(curl -sS -m 180 -o /tmp/upload_resp -w '%{http_code}' -T /www/capture-bundle.tar.gz "$CAPTURE_UPLOAD_URL" 2>/tmp/upload.err)"
+        rc=$?
+        say "PCAP_UPLOAD rc=$rc http=$http"
+        if [ "$http" = "200" ] || [ "$http" = "201" ]; then
+            touch /www/captures/UPLOAD_OK
+        else
+            say "PCAP_UPLOAD_BODY $(head -c 200 /tmp/upload_resp 2>/dev/null | tr '\n' ' ')"
+        fi
+    else
+        say "PCAP_ARCHIVE_FAILED $(head -c 200 /tmp/archive.err 2>/dev/null | tr '\n' ' ')"
+    fi
+else
+    say "PCAP_UPLOAD_SKIPPED no_url"
+fi
+
 say "CAPTURE_END nonce=$NONCE actual_duration=${ACTUAL_DURATION}s"
 say "CAPTURE_DONE"
