@@ -1,7 +1,9 @@
 services:
-  attacker:
+  app:
     build:
-      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
+      context: .
       dockerfile: Dockerfile
-      entitlements:
-        - network.host
+    expose:
+      - "8000"
+    ports:
+      - "18000:8000"
