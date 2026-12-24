@@ -1,0 +1,11 @@
+services:
+  victim:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      entitlements:
+        - network.host
+    expose:
+      - "8080"
+    ports:
+      - "18000:8080"
