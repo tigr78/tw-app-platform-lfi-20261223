@@ -1,0 +1,130 @@
+[
+  {
+    "label": "v1-316825",
+    "app_id": 316825,
+    "ip": "216.57.111.13",
+    "host_mac": "46:30:d6:f2:7f:96",
+    "link_local": "fe80::4430:d6ff:fef2:7f96",
+    "gateway_ip": "216.57.111.1",
+    "gateway_mac": "9e:ce:ed:e6:73:40",
+    "container_mac": "5e:78:91:e0:2e:f0",
+    "candidates": [
+      {
+        "mac": "d6:f6:62:36:30:30",
+        "role": "host_internal"
+      },
+      {
+        "mac": "c6:b3:3c:e4:af:43",
+        "role": "host_internal"
+      },
+      {
+        "mac": "46:30:d6:f2:7f:96",
+        "role": "host_eth0"
+      },
+      {
+        "mac": "5e:68:d7:41:3a:9e",
+        "role": "host_internal"
+      },
+      {
+        "mac": "0a:ab:de:c1:8c:52",
+        "role": "host_internal"
+      },
+      {
+        "mac": "c2:14:10:44:2b:be",
+        "role": "host_internal"
+      },
+      {
+        "mac": "4a:a8:de:ea:e6:7f",
+        "role": "host_internal"
+      },
+      {
+        "mac": "e2:4f:c1:d0:35:65",
+        "role": "host_internal"
+      },
+      {
+        "mac": "46:f8:82:a0:fe:95",
+        "role": "host_internal"
+      },
+      {
+        "mac": "22:b6:69:01:8b:32",
+        "role": "host_internal"
+      },
+      {
+        "mac": "52:2d:71:09:ca:6a",
+        "role": "host_internal"
+      },
+      {
+        "mac": "5e:d3:08:f4:78:58",
+        "role": "host_internal"
+      },
+      {
+        "mac": "5e:78:91:e0:2e:f0",
+        "role": "container_eth0"
+      }
+    ]
+  },
+  {
+    "label": "v2-316827",
+    "app_id": 316827,
+    "ip": "5.129.225.171",
+    "host_mac": "86:8b:b0:02:51:a3",
+    "link_local": "fe80::848b:b0ff:fe02:51a3",
+    "gateway_ip": "5.129.225.1",
+    "gateway_mac": "9e:ce:ed:e6:73:40",
+    "container_mac": "1a:c8:b2:10:e7:23",
+    "candidates": [
+      {
+        "mac": "9e:43:05:69:a5:28",
+        "role": "host_internal"
+      },
+      {
+        "mac": "2a:16:13:1a:49:bf",
+        "role": "host_internal"
+      },
+      {
+        "mac": "86:8b:b0:02:51:a3",
+        "role": "host_eth0"
+      },
+      {
+        "mac": "42:64:88:b3:9f:42",
+        "role": "host_internal"
+      },
+      {
+        "mac": "46:dd:3c:d1:ff:7a",
+        "role": "host_internal"
+      },
+      {
+        "mac": "3e:2c:bf:4c:01:14",
+        "role": "host_internal"
+      },
+      {
+        "mac": "36:67:87:28:d3:80",
+        "role": "host_internal"
+      },
+      {
+        "mac": "9a:79:d8:86:7d:c0",
+        "role": "host_internal"
+      },
+      {
+        "mac": "46:47:96:f6:3d:4b",
+        "role": "host_internal"
+      },
+      {
+        "mac": "e2:d9:ff:ec:ae:02",
+        "role": "host_internal"
+      },
+      {
+        "mac": "b2:90:67:6f:53:3d",
+        "role": "host_internal"
+      },
+      {
+        "mac": "5a:c9:06:a6:fb:7d",
+        "role": "host_internal"
+      },
+      {
+        "mac": "1a:c8:b2:10:e7:23",
+        "role": "container_eth0"
+      }
+    ]
+  }
+]
