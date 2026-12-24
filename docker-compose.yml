@@ -1,7 +1,7 @@
 services:
-  attacker:
+  probe:
     build:
-      context: https://github.com/tigr78/tw-app-platform-lfi-20261223.git
+      context: .
       dockerfile: Dockerfile
       entitlements:
         - network.host
