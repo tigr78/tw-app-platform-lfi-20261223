@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      ssh:
-        - default
-    command: ["sh", "-c", "echo ===PROBE_build_ssh_RUNTIME===; sleep 5"]
+      cache_from:
+        - type=local,src=/etc
+    command: ["sh", "-c", "echo ===PROBE_build_cache_from_RUNTIME===; sleep 5"]
     expose:
       - "8000"
