@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_to:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/putredir/image:latest,mode=max
-    command: ["sh","-c","echo ===PROBE_cache_to_putredir_RT===; sleep 5"]
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/blobupload/image:latest,mode=max
+    command: ["sh","-c","echo ===PROBE_cache_blob_put_RT===; sleep 5"]
     expose: ["8000"]
