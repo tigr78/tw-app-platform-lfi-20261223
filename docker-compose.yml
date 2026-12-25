@@ -1,5 +1,9 @@
 services:
   probe:
-    image: alpine:3.20
-    command: ["sh","-c","echo ===RUNTIME_ENV_BEGIN===; env | sort; echo HOSTNAME=$(hostname); echo HOSTIP=$(hostname -i 2>/dev/null); echo ===HOSTS===; cat /etc/hosts; echo ===RESOLV===; cat /etc/resolv.conf; echo ===ROUTE===; cat /proc/net/route; echo ===RT_SOCKETS===; cat /proc/net/tcp; echo ===RUNTIME_ENV_END===; sleep 3600"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        x: "LoCaL:///etc"
+    command: ["sh","-c","echo ===RT===; sleep 5"]
     expose: ["8000"]
