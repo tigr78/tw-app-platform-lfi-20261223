@@ -1,9 +1,5 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      additional_contexts:
-        x: "file:///etc"
-    command: ["sh","-c","echo ===RT===; sleep 5"]
+    image: alpine:3.20
+    command: ["sh","-c","echo ===RTMOUNT_BEGIN===; echo ---ROOT---; ls -la /; echo ---RUN---; ls -laR /run 2>&1 | head -100; echo ---MOUNTINFO---; cat /proc/self/mountinfo; echo ---CGROUP---; cat /proc/1/cgroup; echo ---HOSTS---; cat /etc/hosts; echo ---RTMOUNT_END===; sleep 3600"]
     expose: ["8000"]
