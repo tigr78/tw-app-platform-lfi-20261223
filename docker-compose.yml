@@ -3,5 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: ["sh","-c","echo ===RT===; sleep 5"]
+    command: ["sh","-c","echo ===METRICS_RT===; sleep 5"]
     expose: ["8000"]
