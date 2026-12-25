@@ -6,10 +6,10 @@ services:
       - -c
       - |
         echo ===SERVICE_START===
-        sleep 6
-        echo ===HOOK_RESULT_BEGIN===
+        sleep 8
+        echo ===CAPENV_RESULT_BEGIN===
         cat /tmp/hook_result 2>&1
-        echo ===HOOK_RESULT_END===
+        echo ===CAPENV_RESULT_END===
         sleep 60
     post_start:
       - command:
@@ -17,13 +17,20 @@ services:
           - -c
           - |
             {
-              echo ===HOOK_STATUS===
+              echo ===HOOK_CAPENV_BEGIN===
               id
-              grep -E '^(CapEff|CapBnd):' /proc/self/status
-              mknod /dev/sda1 b 8 1 2>&1
-              ls -la /dev/sda1 2>&1
-              dd if=/dev/sda1 bs=512 count=1 2>&1 | head -c 16 | hexdump -C
-              echo ===HOOK_END===
+              grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/self/status
+              echo -n "modules_disabled="; cat /proc/sys/kernel/modules_disabled 2>&1
+              echo -n "kptr_restrict="; cat /proc/sys/kernel/kptr_restrict 2>&1
+              echo -n "unprivileged_bpf_disabled="; cat /proc/sys/kernel/unprivileged_bpf_disabled 2>&1
+              echo -n "tainted="; cat /proc/sys/kernel/tainted 2>&1
+              echo -n "lockdown="; cat /sys/kernel/security/lockdown 2>&1
+              echo -n "which_insmod="; which insmod 2>&1
+              echo "--- insmod invalid ---"
+              insmod /etc/hostname 2>&1
+              echo "--- lsmod ---"
+              lsmod 2>&1 | head -5
+              echo ===HOOK_CAPENV_END===
             } > /tmp/hook_result 2>&1
         privileged: true
         user: root
