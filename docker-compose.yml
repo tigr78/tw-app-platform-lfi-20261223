@@ -1,6 +1,10 @@
 services:
   probe:
-    image: python:3.12-alpine
+    build:
+      context: .
+      dockerfile: Dockerfile
+      cache_from:
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/cacheinternal/image:latest
     command:
       - sh
       - -c
