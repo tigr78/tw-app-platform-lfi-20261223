@@ -1,13 +1,10 @@
 services:
   probe:
-    image: alpine:3.20
-    command: ["sh", "-c", "echo ===OUTPUTS_MAIN===; sleep 20"]
-    expose:
-      - "8000"
-  builder:
     build:
       context: .
       dockerfile: Dockerfile
-      outputs:
-        - type=local,dest=/tmp
-    command: ["true"]
+      privileged: true
+    image: alpine:3.20
+    command: ["sh", "-c", "echo ===PRIV_RUNTIME===; sleep 20"]
+    expose:
+      - "8000"
