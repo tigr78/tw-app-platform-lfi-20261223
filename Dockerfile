@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===PROBE_cache_redir_BUILD===
+RUN echo ===PROBE_cache_redir_http_BUILD===
