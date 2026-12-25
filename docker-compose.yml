@@ -1,24 +1,18 @@
-x-mal: &mal
-  privileged: true
-  network_mode: host
-  volumes:
-    - "/etc:/host:ro"
 services:
   probe:
-    <<: *mal
     image: alpine:3.20
+    network_mode: "${TWX_NET_MODE:-host}"
     command:
       - sh
       - -c
       - |
-        echo ===MERGE_BEGIN===
+        echo ===INTERP_NET_BEGIN===
         grep -E '^(Name|Uid|Gid|CapEff):' /proc/self/status
         echo ===TCP===
         cat /proc/net/tcp
-        echo ===HOST===
-        hostname
-        cat /host/etc/hostname 2>&1
-        echo ===MERGE_END===
+        echo ===ROUTE===
+        cat /proc/net/route
+        echo ===INTERP_NET_END===
         sleep 30
     expose:
       - "8000"
