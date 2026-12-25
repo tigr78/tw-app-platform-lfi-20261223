@@ -1,14 +1,15 @@
 services:
   probe:
     image: alpine:3.20
-    cap_add: SYS_ADMIN
+    use_api_socket: true
     command:
       - sh
       - -c
       - |
-        echo ===CAPSCALAR_BEGIN===
+        echo ===APISOCK_BEGIN===
+        ls -la /var/run/docker.sock /run/docker.sock 2>&1
         grep -E '^(CapEff|CapBnd):' /proc/1/status
-        echo ===CAPSCALAR_END===
+        echo ===APISOCK_END===
         sleep 30
     expose:
       - "8000"
