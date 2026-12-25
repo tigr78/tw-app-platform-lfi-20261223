@@ -6,10 +6,10 @@ services:
       - -c
       - |
         echo ===SERVICE_START===
-        sleep 8
-        echo ===CAPENV_RESULT_BEGIN===
+        sleep 12
+        echo ===CAPDEV_RESULT_BEGIN===
         cat /tmp/hook_result 2>&1
-        echo ===CAPENV_RESULT_END===
+        echo ===CAPDEV_RESULT_END===
         sleep 60
     post_start:
       - command:
@@ -17,20 +17,23 @@ services:
           - -c
           - |
             {
-              echo ===HOOK_CAPENV_BEGIN===
-              id
-              grep -E '^(CapEff|CapBnd|CapPrm|Seccomp|NoNewPrivs):' /proc/self/status
-              echo -n "modules_disabled="; cat /proc/sys/kernel/modules_disabled 2>&1
-              echo -n "kptr_restrict="; cat /proc/sys/kernel/kptr_restrict 2>&1
-              echo -n "unprivileged_bpf_disabled="; cat /proc/sys/kernel/unprivileged_bpf_disabled 2>&1
-              echo -n "tainted="; cat /proc/sys/kernel/tainted 2>&1
-              echo -n "lockdown="; cat /sys/kernel/security/lockdown 2>&1
-              echo -n "which_insmod="; which insmod 2>&1
-              echo "--- insmod invalid ---"
-              insmod /etc/hostname 2>&1
-              echo "--- lsmod ---"
-              lsmod 2>&1 | head -5
-              echo ===HOOK_CAPENV_END===
+              echo ===HOOK_CAPDEV_BEGIN===
+              echo -n "pid1_cmdline="; tr '\0' ' ' < /proc/1/cmdline; echo
+              echo -n "seccomp="; grep -E '^(Seccomp|NoNewPrivs):' /proc/self/status | tr '
+' ' '; echo
+              echo -n "core_pattern="; cat /proc/sys/kernel/core_pattern 2>&1
+              echo -n "uevent_helper="; cat /sys/kernel/uevent_helper 2>&1
+              echo "--- mount tmpfs ---"
+              mkdir -p /tmp/m; timeout 1 mount -t tmpfs tmpfs /tmp/m 2>&1; umount /tmp/m 2>&1
+              echo "--- devices ---"
+              for spec in "sda1 b 8 1" "vda b 254 0" "vda2 b 252 0" "mem c 1 1" "kmem c 1 2" "kmsg c 1 11" "tun c 10 200" "fuse c 10 229" "kvm c 10 232"; do
+                set -- $spec; name=$1; typ=$2; maj=$3; min=$4
+                rm -f /tmp/dev_$name
+                mknod /tmp/dev_$name $typ $maj $min 2>&1
+                out=$(timeout 1 dd if=/tmp/dev_$name of=/dev/null bs=1 count=1 2>&1 | head -c 120)
+                echo "$name($maj:$min): $out"
+              done
+              echo ===HOOK_CAPDEV_END===
             } > /tmp/hook_result 2>&1
         privileged: true
         user: root
