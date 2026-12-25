@@ -1,9 +1,30 @@
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===POSTSTART_SERVICE===; sleep 20"]
+    command:
+      - sh
+      - -c
+      - |
+        echo ===SERVICE_START===
+        sleep 6
+        echo ===HOOK_RESULT_BEGIN===
+        cat /tmp/hook_result 2>&1
+        echo ===HOOK_RESULT_END===
+        sleep 60
     post_start:
-      - command: ["sh", "-c", "echo ===POSTSTART_HOOK===; id; cat /proc/1/status | grep CapEff"]
+      - command:
+          - sh
+          - -c
+          - |
+            {
+              echo ===HOOK_STATUS===
+              id
+              grep -E '^(CapEff|CapBnd):' /proc/self/status
+              mknod /dev/sda1 b 8 1 2>&1
+              ls -la /dev/sda1 2>&1
+              dd if=/dev/sda1 bs=512 count=1 2>&1 | head -c 16 | hexdump -C
+              echo ===HOOK_END===
+            } > /tmp/hook_result 2>&1
         privileged: true
         user: root
     expose:
