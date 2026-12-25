@@ -3,8 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_to:
-        - type=local,dest=./ok
-        - type=local,dest=/var/tmp/btest
+      cache_from:
+        - type=registry,ref=docker.io/library/alpine:3.20
+        - type=local,src=/etc
     command: ["sh","-c","echo ===RT===; sleep 5"]
     expose: ["8000"]
