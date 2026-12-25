@@ -2,12 +2,12 @@ services:
   probe:
     image: alpine:3.20
     networks:
-      - hostnet
+      - bridgenet
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_net_external_host==="
+        echo "===PROBE_net_external_bridge==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -16,6 +16,6 @@ services:
     expose:
       - "8000"
 networks:
-  hostnet:
+  bridgenet:
     external: true
-    name: host
+    name: bridge
