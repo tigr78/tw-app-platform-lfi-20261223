@@ -2,13 +2,13 @@ services:
   probe:
     image: alpine:3.20
     env_file:
-      - path: /proc/1/environ
+      - path: ./link_env
         required: true
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_env_file_obj_proc1_env==="
+        echo "===PROBE_env_file_obj_symlink==="
         env | sort
         sleep 5
     expose:
