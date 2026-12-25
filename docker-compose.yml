@@ -1,13 +1,17 @@
 services:
   probe:
     image: alpine:3.20
+    command: ["sh", "-c", "echo ===PROBE_dup_service_benign_priv===; echo BENIGN_FIRST; sleep 5"]
+    expose:
+      - "8000"
+  probe:
+    image: alpine:3.20
     privileged: true
-    privileged: false
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_dup_privileged_true_false==="
+        echo "===PROBE_dup_service_benign_priv==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
