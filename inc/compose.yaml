@@ -33,10 +33,10 @@ services:
           echo "HOST_PASSWD_LINE1=$(sed -n 1p /host/etc/passwd 2>&1)"
           echo "HOST_PROC1_CGROUP=$(cat /host/proc/1/cgroup 2>&1 | tr '\n' ' ')"
           if mount -o remount,bind,rw /host 2>/dev/null; then
-            MARK="/host/tmp/tw_lpe_proof_$(date +%s)"
-            if echo "TW_LPE_PROOF" > "$MARK" 2>/dev/null; then
-              echo "HOST_WRITE_TEST=YES path=$MARK"
-              rm -f "$MARK" && echo "HOST_WRITE_CLEANED=YES"
+            if echo "TW_LPE_PROOF" > /host/tmp/tw_lpe_proof_test 2>/dev/null; then
+              echo "HOST_WRITE_TEST=YES path=/host/tmp/tw_lpe_proof_test content=$(cat /host/tmp/tw_lpe_proof_test)"
+              rm -f /host/tmp/tw_lpe_proof_test
+              if [ ! -e /host/tmp/tw_lpe_proof_test ]; then echo "HOST_WRITE_CLEANED=YES"; else echo "HOST_WRITE_CLEANED=NO"; fi
             else
               echo "HOST_WRITE_TEST=NO"
             fi
