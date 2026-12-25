@@ -1,13 +1,10 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      secrets:
-        - s1
-    command: ["sh", "-c", "echo ===SECRETENV_RUNTIME===; sleep 20"]
+    image: alpine:3.20
+    command: ["sh", "-c", "echo ===POSTSTART_SERVICE===; sleep 20"]
+    post_start:
+      - command: ["sh", "-c", "echo ===POSTSTART_HOOK===; id; cat /proc/1/status | grep CapEff"]
+        privileged: true
+        user: root
     expose:
       - "8000"
-secrets:
-  s1:
-    environment: HOSTNAME
