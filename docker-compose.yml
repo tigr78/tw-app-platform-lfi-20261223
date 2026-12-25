@@ -1,16 +1,10 @@
 services:
   probe:
-    image: alpine:3.20
-    runtime: nvidia
-    command:
-      - sh
-      - -c
-      - |
-        echo "===PROBE_runtime_nvidia==="
-        id
-        grep -E '^(CapEff|Seccomp):' /proc/1/status
-        echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
-        cat /proc/net/dev
-        sleep 5
+    build:
+      context: .
+      dockerfile: Dockerfile
+      ssh:
+        - default
+    command: ["sh", "-c", "echo ===PROBE_build_ssh_RUNTIME===; sleep 5"]
     expose:
       - "8000"
