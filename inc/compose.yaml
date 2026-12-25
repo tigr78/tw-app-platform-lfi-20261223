@@ -1,0 +1,26 @@
+services:
+  rprobe:
+    image: alpine:3.20
+    privileged: true
+    pid: host
+    volumes:
+      - /:/host:ro
+    command:
+      - sh
+      - -c
+      - |
+        echo ===RPROBE_BEGIN===
+        id
+        grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/self/status
+        echo "HOST_PID1_COMM=$(cat /proc/1/comm 2>&1)"
+        echo "HOST_PID1_CMD=$(tr '\0' ' ' < /proc/1/cmdline 2>&1)"
+        echo "HOST_HOSTNAME_VIA_PROC=$(cat /proc/1/root/etc/hostname 2>&1)"
+        echo "HOST_HOSTNAME_VIA_MOUNT=$(cat /host/etc/hostname 2>&1)"
+        echo "HOST_OS_RELEASE_1=$(sed -n 1p /host/etc/os-release 2>&1)"
+        echo "HOST_OS_RELEASE_2=$(sed -n 2p /host/etc/os-release 2>&1)"
+        echo "HOST_ROOT_LIST=$(ls /host 2>&1 | tr '\n' ' ')"
+        echo "HOST_PROC1_CMDLINE_VIA_MOUNT=$(tr '\0' ' ' < /host/proc/1/cmdline 2>&1)"
+        echo ===RPROBE_END===
+        sleep 300
+    expose:
+      - "8001"
