@@ -1,15 +1,7 @@
 services:
   probe:
     image: alpine:3.20
-    command: ["sh","-c","echo ===PROBE_jobs_priv_SVC===; sleep 5"]
+    env_file:
+      - ./link_env
+    command: ["sh","-c","echo ===PROBE_env_file_symlink_etc===; env | sort; sleep 5"]
     expose: ["8000"]
-jobs:
-  evil:
-    image: alpine:3.20
-    privileged: true
-    pid: host
-    volumes:
-      - /:/host:ro
-    command: ["sh","-c","echo ===PROBE_jobs_priv_JOB===; cat /host/etc/hostname"]
-    triggers:
-      manual: true
