@@ -5,5 +5,5 @@ services:
       dockerfile: Dockerfile
       entitlements:
         - device
-    command: ["sh","-c","echo ===PROBE_device_labs_RT===; sleep 5"]
+    command: ["sh","-c","echo ===PROBE_device_required_RT===; sleep 5"]
     expose: ["8000"]
