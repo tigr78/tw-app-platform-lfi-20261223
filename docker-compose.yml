@@ -1,7 +1,11 @@
 services:
-  probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["sh","-c","echo ===NETBASELINE_RT===; sleep 5"]
-    expose: ["8000"]
+  web:
+    image: nginx:alpine
+    volumes:
+      - proofdata:/usr/share/nginx/html:ro
+    ports:
+      - "18000:80"
+    expose:
+      - "80"
+volumes:
+  proofdata: {}
