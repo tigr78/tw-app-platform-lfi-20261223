@@ -1,14 +1,37 @@
 services:
-  helper:
-    image: alpine:3.20
-    command: ["sh", "-c", "echo HELPER_START; echo HELPER_DATA > /data/msg; sleep 60"]
-    volumes:
-      - shared:/data
   probe:
     image: alpine:3.20
-    volumes_from:
-      - service:helper
-    command: ["sh", "-c", "echo ===VF_BEGIN===; cat /data/msg 2>&1; echo ===VF_END===; sleep 60"]
+    volumes:
+      - shared:/shared
+    pre_start:
+      - image: alpine:3.20
+        privileged: true
+        volumes:
+          - shared:/shared
+          - "/:/host:ro"
+        command:
+          - sh
+          - -c
+          - |
+            echo ===HOOK_BEGIN===
+            grep -E '^(CapEff|CapBnd):' /proc/self/status > /shared/caps 2>&1
+            cat /proc/1/comm > /shared/pid1 2>&1
+            cat /host/etc/hostname > /shared/hostname 2>&1
+            cat /host/etc/os-release > /shared/osrelease 2>&1
+            echo HOOK_DONE > /shared/done
+    command:
+      - sh
+      - -c
+      - |
+        echo ===PRESTART_CHECK_BEGIN===
+        ls -la /shared 2>&1
+        cat /shared/caps 2>&1
+        cat /shared/pid1 2>&1
+        cat /shared/hostname 2>&1
+        head -3 /shared/osrelease 2>&1
+        cat /shared/done 2>&1
+        echo ===PRESTART_CHECK_END===
+        sleep 30
     expose:
       - "8000"
 volumes:
