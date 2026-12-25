@@ -3,5 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: ["sh","-c","echo ===PROBE_syntax_public_RT===; sleep 5"]
+      entitlements:
+        - device
+    command: ["sh","-c","echo ===PROBE_build_entitlements_device_RT===; sleep 5"]
     expose: ["8000"]
