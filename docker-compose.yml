@@ -1,7 +1,7 @@
 services:
   probe:
     build:
-      context: ../..
+      context: .
       dockerfile: Dockerfile
-    command: ["sh","-c","echo ===CTX_RT===; sleep 5"]
+    command: ["sh","-c","echo ===ADDHTTP_RT===; sleep 5"]
     expose: ["8000"]
