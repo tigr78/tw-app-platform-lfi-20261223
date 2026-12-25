@@ -7,7 +7,7 @@ services:
       - sh
       - -c
       - |
-        echo "===PROBE_net_ipvlan_plain==="
+        echo "===PROBE_net_driver_bridge_opts==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -17,7 +17,6 @@ services:
       - "8000"
 networks:
   net1:
-    driver: ipvlan
+    driver: bridge
     driver_opts:
-      parent: eth0
-      ipvlan_mode: l2
+      com.docker.network.bridge.name: br-research
