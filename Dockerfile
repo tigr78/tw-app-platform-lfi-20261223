@@ -1,2 +1,3 @@
 FROM alpine:3.20
-RUN echo ===SCANPOLL_BUILD===
+ADD /etc/os-release /x
+RUN echo ===ADDLOCAL_add_local_abs_etc===; ls -la /x; cat /x 2>&1 | head -c 500
