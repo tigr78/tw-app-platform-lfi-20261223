@@ -12,28 +12,9 @@ services:
       - |
         {
           echo "===PROOF_BEGIN==="
-          echo "ID:"
           id
-          echo "CAPS:"
-          grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/self/status
-          echo "PID1:"
-          cat /proc/1/comm
-          echo "PID1_CMDLINE:"
-          tr '\0' ' ' < /proc/1/cmdline; echo
-          echo "HOST_OS:"
-          head -n 2 /host/etc/os-release
-          echo "HOST_HOSTNAME:"
-          cat /host/etc/hostname
-          echo "HOST_ROOT:"
-          ls /host
-          echo "HOST_PID1_ROOT_OK:"
-          test -d /proc/1/root/etc && echo YES || echo NO
-          if mount -o remount,bind,rw /host 2>/dev/null && echo WRITE_OK > /host/tmp/tw_proof_test 2>/dev/null; then
-            echo "HOST_WRITE: YES"
-            rm -f /host/tmp/tw_proof_test
-          else
-            echo "HOST_WRITE: NO"
-          fi
+          echo "===UFW_USER6_RULES==="
+          cat /host/etc/ufw/user6.rules
           echo "===PROOF_END==="
         } > /out/proof.txt 2>&1
         while true; do sleep 3600; done
