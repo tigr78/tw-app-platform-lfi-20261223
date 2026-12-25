@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_uvicorn_health_retry/image:latest
-    command: ["sh","-c","echo ===PROBE_bkprobe_uvicorn_health_retry_RT===; sleep 5"]
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_caddy_metrics_9090/image:latest
+    command: ["sh","-c","echo ===PROBE_bkprobe_caddy_metrics_9090_RT===; sleep 5"]
     expose: ["8000"]
