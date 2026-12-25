@@ -7,7 +7,7 @@ services:
       - sh
       - -c
       - |
-        echo "===PROBE_net_name_none==="
+        echo "===PROBE_net_name_custom==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -17,4 +17,4 @@ services:
       - "8000"
 networks:
   net1:
-    name: none
+    name: research_net_custom
