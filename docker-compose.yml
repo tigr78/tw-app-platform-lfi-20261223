@@ -1,12 +1,5 @@
 services:
   probe:
-    image: alpine:3.20
-    secrets:
-      - source: s1
-        target: /s1
-    command: ["sh", "-c", "echo ===PROBE_secrets_obj===; cat /s1 2>&1; sleep 5"]
-    expose:
-      - "8000"
-secrets:
-  s1:
-    file: /etc/hostname
+    extends:
+      file: /etc/hostname
+      service: x
