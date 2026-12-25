@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_caddy_metrics_9090/image:latest
-    command: ["sh","-c","echo ===PROBE_bkprobe_caddy_metrics_9090_RT===; sleep 5"]
+      cache_to:
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/internal-put/image:latest,mode=max
+    command: ["sh","-c","echo ===PROBE_cache_internal_put_RT===; sleep 5"]
     expose: ["8000"]
