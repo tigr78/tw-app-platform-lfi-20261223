@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_to:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/blobupload/image:latest,mode=max
-    command: ["sh","-c","echo ===PROBE_cache_blob_put_RT===; sleep 5"]
+      cache_from:
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_loopback_41813/image:latest
+    command: ["sh","-c","echo ===PROBE_bkprobe_loopback_41813_RT===; sleep 5"]
     expose: ["8000"]
