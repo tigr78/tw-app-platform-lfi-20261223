@@ -1,9 +1,15 @@
 services:
+  helper:
+    image: alpine:3.20
+    command: ["sh", "-c", "echo HELPER_START; echo HELPER_DATA > /data/msg; sleep 60"]
+    volumes:
+      - shared:/data
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      privileged: true
-    command: ["sh", "-c", "echo ===BP_RUNTIME===; sleep 20"]
+    image: alpine:3.20
+    volumes_from:
+      - service:helper
+    command: ["sh", "-c", "echo ===VF_BEGIN===; cat /data/msg 2>&1; echo ===VF_END===; sleep 60"]
     expose:
       - "8000"
+volumes:
+  shared: {}
