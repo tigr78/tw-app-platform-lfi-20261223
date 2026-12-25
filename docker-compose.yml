@@ -3,7 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/authtest/image:latest
-    command: ["sh","-c","echo ===PROBE_cache_auth_RT===; sleep 5"]
+    command: ["sh","-c","echo ===PROBE_bind_mount_abs_RT===; sleep 5"]
     expose: ["8000"]
