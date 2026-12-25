@@ -2,12 +2,12 @@ services:
   probe:
     image: alpine:3.20
     networks:
-      - mv
+      - iv
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_net_macvlan_eth0==="
+        echo "===PROBE_net_ipvlan_eth0==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -16,11 +16,12 @@ services:
     expose:
       - "8000"
 networks:
-  mv:
-    driver: macvlan
+  iv:
+    driver: ipvlan
     driver_opts:
       parent: eth0
+      ipvlan_mode: l2
     ipam:
       config:
-        - subnet: 172.30.0.0/24
-          gateway: 172.30.0.1
+        - subnet: 172.31.250.0/24
+          gateway: 172.31.250.1
