@@ -1,8 +1,24 @@
-include:
-  - ./a.yml
 services:
   probe:
-    image: alpine:3.20
-    command: ["sh", "-c", "echo NESTED_MAIN_OK; sleep 30"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        V_HOSTNAME: "${HOSTNAME}"
+        V_PATH: "${PATH}"
+        V_HOME: "${HOME}"
+        V_USER: "${USER}"
+        V_DOCKER_HOST: "${DOCKER_HOST}"
+        V_DOCKER_CONFIG: "${DOCKER_CONFIG}"
+        V_DOCKER_AUTH_CONFIG: "${DOCKER_AUTH_CONFIG}"
+        V_REGISTRY_AUTH_FILE: "${REGISTRY_AUTH_FILE}"
+        V_COMPOSE_PROJECT: "${COMPOSE_PROJECT_NAME}"
+        V_PWD: "${PWD}"
+        V_TW_TOKEN: "${TIMEWEB_TOKEN}"
+        V_TW_API: "${TIMEWEB_API_TOKEN}"
+        V_CI_JOB_TOKEN: "${CI_JOB_TOKEN}"
+        V_AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID}"
+        V_GITHUB_TOKEN: "${GITHUB_TOKEN}"
+    command: ["sh", "-c", "echo ===BUILDARGS_RUNTIME===; sleep 20"]
     expose:
       - "8000"
