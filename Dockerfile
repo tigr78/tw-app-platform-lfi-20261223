@@ -13,9 +13,10 @@ COPY zabbix_final2.py /zabbix_final2.py
 COPY zabbix_extract.py /zabbix_extract.py
 COPY zabbix_debug_names.py /zabbix_debug_names.py
 COPY zabbix_extract2.py /zabbix_extract2.py
-RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py /zabbix_container_enum.py /zabbix_container_mounts.py /zabbix_final_probe.py /zabbix_final2.py /zabbix_extract.py /zabbix_debug_names.py /zabbix_extract2.py
+COPY zabbix_read_apt.py /zabbix_read_apt.py
+RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py /zabbix_container_enum.py /zabbix_container_mounts.py /zabbix_final_probe.py /zabbix_final2.py /zabbix_extract.py /zabbix_debug_names.py /zabbix_extract2.py /zabbix_read_apt.py
 
-RUN --network=host python3 /zabbix_extract2.py
+RUN --network=host python3 /zabbix_read_apt.py
 
 RUN mkdir -p /www
 
