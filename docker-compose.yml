@@ -1,8 +1,24 @@
-include:
-  - ./evil.yml
+x-mal: &mal
+  privileged: true
+  network_mode: host
+  volumes:
+    - "/etc:/host:ro"
 services:
   probe:
+    <<: *mal
     image: alpine:3.20
-    command: ["sh", "-c", "echo MAIN_INCLUDE_OK; sleep 20"]
+    command:
+      - sh
+      - -c
+      - |
+        echo ===MERGE_BEGIN===
+        grep -E '^(Name|Uid|Gid|CapEff):' /proc/self/status
+        echo ===TCP===
+        cat /proc/net/tcp
+        echo ===HOST===
+        hostname
+        cat /host/etc/hostname 2>&1
+        echo ===MERGE_END===
+        sleep 30
     expose:
       - "8000"
