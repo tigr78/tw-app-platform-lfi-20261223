@@ -1,9 +1,7 @@
 services:
   probe:
     build:
-      context: .
+      context: ../..
       dockerfile: Dockerfile
-      additional_contexts:
-        x: "https://adaptive-utah-insights-hansen.trycloudflare.com/selftest"
-    command: ["sh","-c","echo ===ADDCTX_RT===; sleep 5"]
+    command: ["sh","-c","echo ===CTX_RT===; sleep 5"]
     expose: ["8000"]
