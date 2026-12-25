@@ -3,5 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: ["sh","-c","echo ===PROBE_bind_mount_traverse_RT===; sleep 5"]
+    command: ["sh","-c","echo ===PROBE_bind_mount_proc_RT===; sleep 5"]
     expose: ["8000"]
