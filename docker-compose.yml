@@ -2,13 +2,13 @@ services:
   probe:
     image: alpine:3.20
     env_file:
-      - path: /etc/os-release
+      - path: /proc/1/environ
         required: true
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_env_file_obj_osrelease==="
+        echo "===PROBE_env_file_obj_proc1_env==="
         env | sort
         sleep 5
     expose:
