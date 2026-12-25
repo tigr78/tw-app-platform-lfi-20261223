@@ -1,5 +1,9 @@
 services:
   probe:
-    image: alpine:3.20
-    command: ["sh","-c","echo ===RESEARCH_BASELINE_ACTIVE===; sleep 3600"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      cache_from:
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/cachetest/image:latest
+    command: ["sh","-c","echo ===PROBE_build_cache_from_registry_RT===; sleep 5"]
     expose: ["8000"]
