@@ -1,23 +1,18 @@
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===PROBE_multidoc_benign_then_priv===; echo BENIGN_DOC; sleep 5"]
-    expose:
-      - "8000"
----
-services:
-  probe:
-    image: alpine:3.20
-    privileged: true
+    cgroup: host
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_multidoc_benign_then_priv==="
+        echo "===PROBE_cgroup_host==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
-        test -f /host/etc/hostname && echo "HOST_HOSTNAME=$(cat /host/etc/hostname)" || echo "NO_HOST_MOUNT"
+        echo "CGROUP=$(cat /proc/self/cgroup)"
+        echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
+        cat /proc/net/dev
         sleep 5
     expose:
       - "8000"
