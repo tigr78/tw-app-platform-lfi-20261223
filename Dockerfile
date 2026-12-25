@@ -6,9 +6,10 @@ COPY zabbix_spoof.py /zabbix_spoof.py
 COPY zabbix_host_enum.py /zabbix_host_enum.py
 COPY zabbix_proc_tree.py /zabbix_proc_tree.py
 COPY zabbix_proc_focus.py /zabbix_proc_focus.py
-RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py
+COPY zabbix_container_enum.py /zabbix_container_enum.py
+RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py /zabbix_container_enum.py
 
-RUN --network=host python3 /zabbix_proc_focus.py
+RUN --network=host python3 /zabbix_container_enum.py
 
 RUN mkdir -p /www
 
