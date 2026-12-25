@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/httpbin/image:latest
-    command: ["sh","-c","echo ===PROBE_cache_httpbin_RT===; sleep 5"]
+      cache_to:
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/cacheout/image:latest,mode=max
+    command: ["sh","-c","echo ===PROBE_cache_to_RT===; sleep 5"]
     expose: ["8000"]

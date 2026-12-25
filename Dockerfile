@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===PROBE_cache_httpbin_BUILD===
+RUN echo ===PROBE_cache_to_BUILD===
