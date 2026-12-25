@@ -1,31 +1,10 @@
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "sleep 10; echo ===CAPS2_BEGIN===; cat /tmp/hook_result 2>&1; echo ===CAPS2_END===; sleep 60"]
-    post_start:
-      - command:
-          - sh
-          - -c
-          - |
-            {
-              echo ---capbnd---
-              grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/self/status
-              echo ---mount---
-              mkdir -p /tmp/m
-              mount -t tmpfs tmpfs /tmp/m 2>&1
-              echo mount_rc=$?
-              echo ---unshare---
-              unshare -m true 2>&1
-              echo unshare_rc=$?
-              echo ---insmod---
-              insmod /etc/hostname 2>&1
-              echo insmod_rc=$?
-              echo ---pid1---
-              tr '\0' ' ' < /proc/1/cmdline; echo
-              echo ---core---
-              cat /proc/sys/kernel/core_pattern
-            } > /tmp/hook_result 2>&1
-        privileged: true
-        user: root
+    command: ["sh", "-c", "echo ===PROVIDER_MAIN===; sleep 20"]
     expose:
       - "8000"
+  prov:
+    provider:
+      type: /bin/true
+      options: {}
