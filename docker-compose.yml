@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       additional_contexts:
-        x: "LoCaL:///etc"
+        x: "LOCAL:///etc"
     command: ["sh","-c","echo ===RT===; sleep 5"]
     expose: ["8000"]
