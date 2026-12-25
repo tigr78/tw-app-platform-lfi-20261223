@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===P41481===
+RUN echo ===PATHFUZZ_BUILD===
