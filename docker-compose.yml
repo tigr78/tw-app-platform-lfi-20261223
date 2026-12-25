@@ -2,9 +2,9 @@ services:
   probe:
     build:
       context: .
-      dockerfile: Dockerfile
-      extra_hosts:
-        - "research.local:1.2.3.4"
-    command: ["sh", "-c", "echo ===PROBE_build_extra_hosts===; sleep 5"]
+      dockerfile_inline: |
+        FROM alpine:3.20
+        RUN echo ===PROBE_build_dockerfile_inline_BUILD===
+    command: ["sh", "-c", "echo ===PROBE_build_dockerfile_inline===; sleep 5"]
     expose:
       - "8000"
