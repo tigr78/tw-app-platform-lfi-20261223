@@ -1,9 +1,14 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      cache_to:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/cacheout/image:latest,mode=max
-    command: ["sh","-c","echo ===PROBE_cache_to_RT===; sleep 5"]
-    expose: ["8000"]
+    image: python:3.12-alpine
+    command:
+      - sh
+      - -c
+      - |
+        python3 -c 'import socket; print("===INTERNAL_IP=== " + socket.gethostbyname(socket.gethostname()), flush=True)'
+        mkdir -p /www
+        echo INTERNAL_HTTP_OK > /www/index.html
+        cd /www
+        exec python3 -m http.server 8081 --bind 0.0.0.0
+    expose:
+      - "8081"
