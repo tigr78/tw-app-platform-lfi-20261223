@@ -1,7 +1,0 @@
-volumes:
-  hostetc:
-    driver: local
-    driver_opts:
-      type: none
-      o: bind
-      device: /etc
