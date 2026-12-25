@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/redirecthttp/image:latest
-    command: ["sh","-c","echo ===PROBE_cache_redir_http_RT===; sleep 5"]
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/httpbin/image:latest
+    command: ["sh","-c","echo ===PROBE_cache_httpbin_RT===; sleep 5"]
     expose: ["8000"]
