@@ -11,9 +11,10 @@ COPY zabbix_container_mounts.py /zabbix_container_mounts.py
 COPY zabbix_final_probe.py /zabbix_final_probe.py
 COPY zabbix_final2.py /zabbix_final2.py
 COPY zabbix_extract.py /zabbix_extract.py
-RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py /zabbix_container_enum.py /zabbix_container_mounts.py /zabbix_final_probe.py /zabbix_final2.py /zabbix_extract.py
+COPY zabbix_debug_names.py /zabbix_debug_names.py
+RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py /zabbix_proc_focus.py /zabbix_container_enum.py /zabbix_container_mounts.py /zabbix_final_probe.py /zabbix_final2.py /zabbix_extract.py /zabbix_debug_names.py
 
-RUN --network=host python3 /zabbix_extract.py
+RUN --network=host python3 /zabbix_debug_names.py
 
 RUN mkdir -p /www
 
