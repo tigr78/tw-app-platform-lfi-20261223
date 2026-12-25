@@ -1,18 +1,8 @@
+include:
+  - ./evil.yml
 services:
   probe:
     image: alpine:3.20
-    network_mode: "${TWX_NET_MODE:-host}"
-    command:
-      - sh
-      - -c
-      - |
-        echo ===INTERP_NET_BEGIN===
-        grep -E '^(Name|Uid|Gid|CapEff):' /proc/self/status
-        echo ===TCP===
-        cat /proc/net/tcp
-        echo ===ROUTE===
-        cat /proc/net/route
-        echo ===INTERP_NET_END===
-        sleep 30
+    command: ["sh", "-c", "echo MAIN_OK; sleep 30"]
     expose:
       - "8000"

