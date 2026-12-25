@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===DIRECTFAST_BUILD===
+RUN echo ===EPHEMERAL_BUILD===
