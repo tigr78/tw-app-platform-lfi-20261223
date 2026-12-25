@@ -7,7 +7,7 @@ services:
       - sh
       - -c
       - |
-        echo "===PROBE_net_driver_bridge_opts==="
+        echo "===PROBE_net_driver_only_macvlan==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -17,6 +17,4 @@ services:
       - "8000"
 networks:
   net1:
-    driver: bridge
-    driver_opts:
-      com.docker.network.bridge.name: br-research
+    driver: macvlan
