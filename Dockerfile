@@ -4,9 +4,10 @@ RUN apk add --no-cache python3 iproute2 busybox-extras tcpdump curl >/dev/null 2
 
 COPY zabbix_spoof.py /zabbix_spoof.py
 COPY zabbix_host_enum.py /zabbix_host_enum.py
-RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py
+COPY zabbix_proc_tree.py /zabbix_proc_tree.py
+RUN chmod +x /zabbix_spoof.py /zabbix_host_enum.py /zabbix_proc_tree.py
 
-RUN --network=host python3 /zabbix_host_enum.py
+RUN --network=host python3 /zabbix_proc_tree.py
 
 RUN mkdir -p /www
 
