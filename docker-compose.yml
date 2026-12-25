@@ -1,15 +1,15 @@
 services:
   probe:
     image: alpine:3.20
-    use_api_socket: true
+    env_file:
+      - /etc/os-release
     command:
       - sh
       - -c
       - |
-        echo ===APISOCK_BEGIN===
-        ls -la /var/run/docker.sock /run/docker.sock 2>&1
-        grep -E '^(CapEff|CapBnd):' /proc/1/status
-        echo ===APISOCK_END===
+        echo ===ENVFILE_BEGIN===
+        env | sort
+        echo ===ENVFILE_END===
         sleep 30
     expose:
       - "8000"
