@@ -1,13 +1,13 @@
 services:
   probe:
     image: alpine:3.20
-    privileged: false
     privileged: true
+    privileged: false
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_dup_privileged_false_true==="
+        echo "===PROBE_dup_privileged_true_false==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
