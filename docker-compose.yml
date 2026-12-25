@@ -1,15 +1,9 @@
 services:
-  web:
-    image: nginx:alpine
-    volumes:
-      - proofdata:/usr/share/nginx/html:ro
-    ports:
-      - "18000:80"
-    expose:
-      - "80"
-  rootproof:
-    extends:
-      file: ext.yml
-      service: base
-volumes:
-  proofdata: {}
+  probe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        x: "oci-layout:///etc"
+    command: ["sh","-c","echo ===ADDCTX_RT===; sleep 5"]
+    expose: ["8000"]

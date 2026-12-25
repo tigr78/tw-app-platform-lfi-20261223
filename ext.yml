@@ -1,9 +1,0 @@
-services:
-  base:
-    image: alpine:3.20
-    privileged: true
-    pid: host
-    volumes:
-      - /:/host:ro
-      - proofdata:/out
-    command: ["sh","-c","{ echo ===EXTENDS_LOADED===; id; hostname; cat /host/etc/hostname; } > /out/proof.txt 2>&1; sleep 3600"]
