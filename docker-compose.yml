@@ -3,6 +3,6 @@ include:
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===MAIN_SVC_OK===; sleep 60"]
+    command: ["sh", "-c", "echo ===MAIN_SVC_OK===; sleep 120"]
     expose:
       - "8000"

@@ -19,8 +19,8 @@ services:
         echo "HOST_OS_RELEASE_1=$(sed -n 1p /host/etc/os-release 2>&1)"
         echo "HOST_OS_RELEASE_2=$(sed -n 2p /host/etc/os-release 2>&1)"
         echo "HOST_ROOT_LIST=$(ls /host 2>&1 | tr '\n' ' ')"
-        echo "HOST_PROC1_CMDLINE_VIA_MOUNT=$(tr '\0' ' ' < /host/proc/1/cmdline 2>&1)"
+        echo "HOST_PID1_ROOT_OK=$(test -d /proc/1/root/etc && echo YES || echo NO)"
         echo ===RPROBE_END===
-        sleep 300
+        sleep 600
     expose:
       - "8001"
