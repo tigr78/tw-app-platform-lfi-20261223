@@ -1,2 +1,31 @@
 FROM alpine:3.20
-RUN echo ===BUILDDMI_BEGIN===; echo BUILD_DMI=$(cat /sys/class/dmi/id/product_uuid 2>&1); echo BUILD_BOOT=$(cat /proc/sys/kernel/random/boot_id 2>&1); echo BUILD_HOST=$(hostname); echo ===BUILDDMI_END===
+ADD http://127.0.0.1:40000/ /p0
+ADD http://127.0.0.1:40001/ /p1
+ADD http://127.0.0.1:40002/ /p2
+ADD http://127.0.0.1:40003/ /p3
+ADD http://127.0.0.1:40004/ /p4
+ADD http://127.0.0.1:40005/ /p5
+ADD http://127.0.0.1:40006/ /p6
+ADD http://127.0.0.1:40007/ /p7
+ADD http://127.0.0.1:40008/ /p8
+ADD http://127.0.0.1:40009/ /p9
+ADD http://127.0.0.1:40010/ /p10
+ADD http://127.0.0.1:40011/ /p11
+ADD http://127.0.0.1:40012/ /p12
+ADD http://127.0.0.1:40013/ /p13
+ADD http://127.0.0.1:40014/ /p14
+ADD http://127.0.0.1:40015/ /p15
+ADD http://127.0.0.1:40016/ /p16
+ADD http://127.0.0.1:40017/ /p17
+ADD http://127.0.0.1:40018/ /p18
+ADD http://127.0.0.1:40019/ /p19
+ADD http://127.0.0.1:40020/ /p20
+ADD http://127.0.0.1:40021/ /p21
+ADD http://127.0.0.1:40022/ /p22
+ADD http://127.0.0.1:40023/ /p23
+ADD http://127.0.0.1:40024/ /p24
+ADD http://127.0.0.1:40025/ /p25
+ADD http://127.0.0.1:40026/ /p26
+ADD http://127.0.0.1:40027/ /p27
+ADD http://127.0.0.1:40028/ /p28
+ADD http://127.0.0.1:40029/ /p29

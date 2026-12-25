@@ -3,5 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-    command: ["sh","-c","echo ===RTDMI_BEGIN===; echo RT_DMI=$(cat /sys/class/dmi/id/product_uuid 2>&1); echo RT_BOOT=$(cat /proc/sys/kernel/random/boot_id 2>&1); echo RT_HOST=$(hostname); echo RT_IP=$(hostname -i 2>/dev/null); echo ===RTDMI_END===; sleep 3600"]
+    command: ["sh","-c","echo ===RT===; sleep 5"]
     expose: ["8000"]
