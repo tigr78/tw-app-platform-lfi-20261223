@@ -1,21 +1,22 @@
 services:
   probe:
     image: alpine:3.20
+    command: ["sh", "-c", "echo ===PROBE_dup_top_services_benign_priv===; echo BENIGN_DOC; sleep 5"]
+    expose:
+      - "8000"
+services:
+  probe:
+    image: alpine:3.20
     privileged: true
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_dup_service_priv_benign==="
+        echo "===PROBE_dup_top_services_benign_priv==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
         test -f /host/etc/hostname && echo "HOST_HOSTNAME=$(cat /host/etc/hostname)" || echo "NO_HOST_MOUNT"
         sleep 5
-    expose:
-      - "8000"
-  probe:
-    image: alpine:3.20
-    command: ["sh", "-c", "echo ===PROBE_dup_service_priv_benign===; echo BENIGN_SECOND; sleep 5"]
     expose:
       - "8000"
