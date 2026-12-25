@@ -1,13 +1,18 @@
 services:
   probe:
     image: alpine:3.20
-    networks:
-      - net1
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_net_driver_opts_empty==="
+        echo "===PROBE_deploy_devices==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -15,7 +20,3 @@ services:
         sleep 5
     expose:
       - "8000"
-networks:
-  net1:
-    driver: bridge
-    driver_opts: {}
