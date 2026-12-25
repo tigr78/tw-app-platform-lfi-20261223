@@ -1,8 +1,10 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["sh", "-c", "echo ===PROBE_branch_inj_RUNTIME===; sleep 5"]
-    expose:
-      - "8000"
+    image: alpine:3.20
+    volumes:
+      - v1:/data
+    command: ["sh","-c","echo ===PROBE_vol_name_custom===; mount | grep /data; sleep 5"]
+    expose: ["8000"]
+volumes:
+  v1:
+    name: research_custom_volume_123
