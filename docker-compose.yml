@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_loopback_41813/image:latest
-    command: ["sh","-c","echo ===PROBE_bkprobe_loopback_41813_RT===; sleep 5"]
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/bkprobe_gw_1721701_80/image:latest
+    command: ["sh","-c","echo ===PROBE_bkprobe_gw_1721701_80_RT===; sleep 5"]
     expose: ["8000"]
