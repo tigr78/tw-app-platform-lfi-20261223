@@ -1,16 +1,10 @@
 services:
   probe:
     image: alpine:3.20
-    gpus: all
-    command:
-      - sh
-      - -c
-      - |
-        echo "===PROBE_gpus_all==="
-        id
-        grep -E '^(CapEff|Seccomp):' /proc/1/status
-        echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
-        cat /proc/net/dev
-        sleep 5
+    command: ["sh", "-c", "echo ===PROBE_pre_stop_hook===; sleep 5"]
+    pre_stop:
+      - command: ["sh", "-c", "echo PRE_STOP_RAN; cat /proc/self/status | grep CapEff"]
+        privileged: true
+        user: root
     expose:
       - "8000"
