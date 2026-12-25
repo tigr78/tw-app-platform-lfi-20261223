@@ -7,7 +7,7 @@ services:
       - sh
       - -c
       - |
-        echo "===PROBE_net_macvlan_plain==="
+        echo "===PROBE_net_ipvlan_plain==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -17,6 +17,7 @@ services:
       - "8000"
 networks:
   net1:
-    driver: macvlan
+    driver: ipvlan
     driver_opts:
       parent: eth0
+      ipvlan_mode: l2
