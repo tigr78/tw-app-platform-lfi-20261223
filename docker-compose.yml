@@ -1,10 +1,18 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      privileged: true
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===PRIV_RUNTIME===; sleep 20"]
+    device_cgroup_rules:
+      - "c 8:1 rwm"
+    command:
+      - sh
+      - -c
+      - |
+        echo ===DCR_BEGIN===
+        grep -E '^(CapEff|CapBnd):' /proc/self/status
+        mknod /dev/sda1 b 8 1 2>&1
+        ls -la /dev/sda1 2>&1
+        dd if=/dev/sda1 bs=512 count=1 2>&1 | head -c 32 | hexdump -C
+        echo ===DCR_END===
+        sleep 30
     expose:
       - "8000"
