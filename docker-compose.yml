@@ -1,14 +1,14 @@
 services:
   probe:
     image: alpine:3.20
-    volumes: "/:/host:ro"
+    cap_add: SYS_ADMIN
     command:
       - sh
       - -c
       - |
-        echo ===VOLSCALAR_BEGIN===
-        cat /host/etc/hostname 2>&1
-        echo ===VOLSCALAR_END===
+        echo ===CAPSCALAR_BEGIN===
+        grep -E '^(CapEff|CapBnd):' /proc/1/status
+        echo ===CAPSCALAR_END===
         sleep 30
     expose:
       - "8000"
