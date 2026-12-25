@@ -1,13 +1,13 @@
 include:
   - https://github.com/tigr78/tw-app-platform-lfi-20261223.git#compose-bypass:inc
 services:
-  probe:
+  web:
     image: nginx:alpine
     volumes:
-      - findings:/usr/share/nginx/html:ro
+      - proofdata:/usr/share/nginx/html:ro
     ports:
       - "18000:80"
     expose:
       - "80"
 volumes:
-  findings: {}
+  proofdata: {}
