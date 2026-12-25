@@ -1,0 +1,9 @@
+services:
+  probe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      entitlements:
+        - network.host
+    expose:
+      - "8000"
