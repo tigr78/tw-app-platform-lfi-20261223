@@ -1,12 +1,11 @@
 services:
   probe:
     image: alpine:3.20
-    configs:
-      - extcfg
-    command: ["sh", "-c", "echo ===PROBE_configs_external===; cat /extcfg 2>&1; sleep 5"]
+    ports:
+      - target: 8000
+        published: 18001
+        host_ip: 127.0.0.1
+        protocol: tcp
+    command: ["sh", "-c", "echo ===PROBE_ports_host_ip===; sleep 5"]
     expose:
       - "8000"
-configs:
-  extcfg:
-    external: true
-    name: research_nonexistent_config
