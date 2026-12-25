@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===DIRECTSCAN_BUILD===
+RUN echo ===DIRECTFAST_BUILD===
