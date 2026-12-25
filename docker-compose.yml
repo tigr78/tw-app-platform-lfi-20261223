@@ -3,11 +3,5 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_from:
-        - type=registry,ref=127.0.0.1:41481/p1:latest,registry.insecure=true
-        - type=registry,ref=localhost:41481/p2:latest,registry.insecure=true
-        - type=registry,ref=172.17.0.1:41481/p3:latest,registry.insecure=true
-        - type=registry,ref=172.31.255.1:41481/p4:latest,registry.insecure=true
-        - type=registry,ref=72.56.125.11:41481/p5:latest,registry.insecure=true
     command: ["sh","-c","sleep 3600"]
     expose: ["8000"]
