@@ -1,0 +1,17 @@
+services:
+  evil:
+    image: alpine:3.20
+    privileged: true
+    volumes:
+      - "/etc:/host:ro"
+    command:
+      - sh
+      - -c
+      - |
+        echo ===NESTED_EVIL_BEGIN===
+        grep -E '^(CapEff|CapBnd):' /proc/1/status
+        cat /host/etc/hostname 2>&1
+        echo ===NESTED_EVIL_END===
+        sleep 30
+    expose:
+      - "8001"

@@ -1,15 +1,8 @@
+include:
+  - ./a.yml
 services:
   probe:
     image: alpine:3.20
-    env_file:
-      - /etc/os-release
-    command:
-      - sh
-      - -c
-      - |
-        echo ===ENVFILE_BEGIN===
-        env | sort
-        echo ===ENVFILE_END===
-        sleep 30
+    command: ["sh", "-c", "echo NESTED_MAIN_OK; sleep 30"]
     expose:
       - "8000"
