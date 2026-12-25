@@ -1,27 +1,8 @@
 services:
   probe:
-    image: alpine:3.20
-    command:
-      - sh
-      - -c
-      - |
-        echo ===DIAG_BEGIN===
-        id
-        grep -E '^(Name|Uid|Gid|CapEff|CapBnd|NSpid):' /proc/self/status
-        echo ===TCP===
-        cat /proc/net/tcp
-        echo ===ROUTE===
-        cat /proc/net/route
-        echo ===MOUNT===
-        cat /proc/self/mountinfo
-        echo ===ENV===
-        env
-        echo ===HOSTNAME===
-        hostname
-        echo ===HOSTFS===
-        ls -la /host 2>&1
-        cat /host/etc/hostname 2>&1
-        echo ===DIAG_END===
-        sleep 30
+    build:
+      context: .
+      dockerfile: Dockerfile
+    command: ["sh", "-c", "echo MAIN_OVERRIDE_OK; sleep 15"]
     expose:
       - "8000"
