@@ -7,15 +7,13 @@ import sys
 import time
 
 ETH_P_ALL = 3
-CAP_NET_ADMIN_BIT = 12
-CAP_NET_RAW_BIT = 13
 
 
 def read_caps():
     vals = {}
     with open('/proc/self/status') as f:
         for line in f:
-            if line.startswith(('CapEff:', 'CapBnd:', 'Seccomp:', 'NoNewPrivs:')):
+            if line.startswith(('CapEff:', 'CapBnd:', 'Seccomp:')):
                 k, v = line.split(':', 1)
                 vals[k] = v.strip()
     return vals
@@ -39,8 +37,7 @@ def raw_l2_lo_test():
     rx.settimeout(2)
     tx = socket.socket(socket.AF_PACKET, socket.SOCK_RAW, socket.htons(ETH_P_ALL))
     tx.bind(('lo', 0))
-    frame = b'\xff' * 6 + b'\x02\x00\x00\x00\x00\x01' + struct.pack('!H', 0x88B5) + b'CAP_NET_RAW_OK'
-    tx.send(frame)
+    tx.send(b'\xff' * 6 + b'\x02\x00\x00\x00\x00\x01' + struct.pack('!H', 0x88B5) + b'CAP_NET_RAW_OK')
     ok = False
     end = time.time() + 2
     while time.time() < end:
@@ -48,7 +45,7 @@ def raw_l2_lo_test():
             data = rx.recv(2048)
         except socket.timeout:
             break
-        if len(data) >= 14 and data[12:14] == b'\x88\xb5':
+        if data[12:14] == b'\x88\xb5':
             ok = True
             break
     tx.close()
@@ -76,28 +73,24 @@ def capture_icmp(iface, gw):
         stderr=subprocess.DEVNULL,
     )
     total = 0
-    icmp = []
+    frames = []
     end = time.time() + 4
-    while time.time() < end and len(icmp) < 2:
+    while time.time() < end and len(frames) < 2:
         try:
             data, _ = s.recvfrom(2048)
         except socket.timeout:
             continue
         total += 1
-        if len(data) >= 34 and data[12:14] == b'\x08\x00':
-            ihl = (data[14] & 0x0f) * 4
-            if len(data) >= 14 + ihl + 2 and data[14 + ihl] == 1:
-                src = socket.inet_ntoa(data[26:30])
-                dst = socket.inet_ntoa(data[30:34])
-                smac = ':'.join(f'{b:02x}' for b in data[6:12])
-                dmac = ':'.join(f'{b:02x}' for b in data[0:6])
-                icmp.append((smac, dmac, src, dst))
+        if len(data) >= 34 and data[12:14] == b'\x08\x00' and data[23] == 1:
+            smac = ':'.join(f'{b:02x}' for b in data[6:12])
+            dmac = ':'.join(f'{b:02x}' for b in data[0:6])
+            frames.append((smac, dmac, socket.inet_ntoa(data[26:30]), socket.inet_ntoa(data[30:34])))
     try:
         p.wait(timeout=5)
     except Exception:
         p.kill()
     s.close()
-    return total, icmp
+    return total, frames
 
 
 def main(mode):
@@ -105,7 +98,7 @@ def main(mode):
     eff = int(caps.get('CapEff', '0'), 16)
     print(f'===PROBE_BEGIN mode={mode}===')
     print(f'CAP_EFF={caps.get("CapEff")} CAP_BND={caps.get("CapBnd")} SECCOMP={caps.get("Seccomp")}')
-    print(f'CAP_NET_RAW={bool(eff & (1 << CAP_NET_RAW_BIT))} CAP_NET_ADMIN={bool(eff & (1 << CAP_NET_ADMIN_BIT))}')
+    print(f'CAP_NET_RAW={bool(eff & (1 << 13))} CAP_NET_ADMIN={bool(eff & (1 << 12))}')
     ifs = sorted(os.listdir('/sys/class/net'))
     print(f'IFACES={",".join(ifs)}')
     iface, gw = default_route()
@@ -113,16 +106,13 @@ def main(mode):
     print('ROUTES:')
     print(subprocess.check_output(['ip', 'route'], text=True).strip())
     print('ARP:')
-    try:
-        print(open('/proc/net/arp').read().strip())
-    except OSError as e:
-        print('ERR', e)
+    print(open('/proc/net/arp').read().strip())
     print(f'RAW_L2_LO_SEND_RECV={raw_l2_lo_test()}')
     print(f'RAW_IP_SOCKET={raw_ip_socket_test()}')
     if mode == 'host' and iface and gw:
-        total, icmp = capture_icmp(iface, gw)
-        print(f'HOST_CAPTURE_TOTAL_FRAMES={total} ICMP_FRAMES={len(icmp)}')
-        for i, (smac, dmac, src, dst) in enumerate(icmp, 1):
+        total, frames = capture_icmp(iface, gw)
+        print(f'HOST_CAPTURE_TOTAL_FRAMES={total} ICMP_FRAMES={len(frames)}')
+        for i, (smac, dmac, src, dst) in enumerate(frames, 1):
             print(f'ICMP_{i} SRC_MAC={smac} DST_MAC={dmac} SRC_IP={src} DST_IP={dst}')
     print(f'===PROBE_END mode={mode}===')
 
