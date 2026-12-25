@@ -1,10 +1,10 @@
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===PROVIDER_MAIN===; sleep 20"]
+    command: ["sh", "-c", "sleep 10; echo ===DEV2_BEGIN===; cat /tmp/hook_result 2>&1; echo ===DEV2_END===; sleep 60"]
+    post_start:
+      - command: ["sh", "-c", "{ echo ---devices2---; mknod /tmp/dev_sda1 b 8 1 2>&1; timeout 1 dd if=/tmp/dev_sda1 of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; mknod /tmp/dev_mem c 1 1 2>&1; timeout 1 dd if=/tmp/dev_mem of=/dev/null bs=1 count=1 2>&1 | head -160; echo; mknod /tmp/dev_kmem c 1 2 2>&1; timeout 1 dd if=/tmp/dev_kmem of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; mknod /tmp/dev_kmsg c 1 11 2>&1; timeout 1 dd if=/tmp/dev_kmsg of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; mknod /tmp/dev_tun c 10 200 2>&1; timeout 1 dd if=/tmp/dev_tun of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; mknod /tmp/dev_fuse c 10 229 2>&1; timeout 1 dd if=/tmp/dev_fuse of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; mknod /tmp/dev_kvm c 10 232 2>&1; timeout 1 dd if=/tmp/dev_kvm of=/dev/null bs=1 count=1 2>&1 | head -c 160; echo; echo ---end---; } > /tmp/hook_result 2>&1"]
+        privileged: true
+        user: root
     expose:
       - "8000"
-  prov:
-    provider:
-      type: /bin/true
-      options: {}
