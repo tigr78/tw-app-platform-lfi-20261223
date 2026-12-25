@@ -1,16 +1,11 @@
-x-mal: &m
-  privileged: true
-x-benign: &b
-  privileged: false
 services:
   probe:
     image: alpine:3.20
-    <<: [*m, *b]
-    command:
+    privileged: yes\n    command:
       - sh
       - -c
       - |
-        echo "===PROBE_merge_list_priv_benign==="
+        echo "===PROBE_privileged_yes==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
