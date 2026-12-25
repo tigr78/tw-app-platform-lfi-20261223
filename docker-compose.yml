@@ -4,6 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_to:
-        - type=local,dest=/var/tmp/btest
+        - type=local,dest=../../../../var/tmp/btest
     command: ["sh","-c","echo ===CACHE_DEST_RT===; sleep 5"]
     expose: ["8000"]
