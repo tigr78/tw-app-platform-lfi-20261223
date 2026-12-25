@@ -1,5 +1,20 @@
 services:
   probe:
-    extends:
-      file: /etc/hostname
-      service: x
+    image: alpine:3.20
+    networks:
+      - net1
+    command:
+      - sh
+      - -c
+      - |
+        echo "===PROBE_net_name_host==="
+        id
+        grep -E '^(CapEff|Seccomp):' /proc/1/status
+        echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
+        cat /proc/net/dev
+        sleep 5
+    expose:
+      - "8000"
+networks:
+  net1:
+    name: host
