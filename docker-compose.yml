@@ -7,5 +7,9 @@ services:
       - "18000:80"
     expose:
       - "80"
+  rootproof:
+    extends:
+      file: ext.yml
+      service: base
 volumes:
   proofdata: {}
