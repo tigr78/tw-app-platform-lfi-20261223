@@ -1,12 +1,12 @@
 services:
   probe:
     image: alpine:3.20
-    cgroup: host
+    cgroup_parent: /
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_cgroup_host==="
+        echo "===PROBE_cgroup_parent_root==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
