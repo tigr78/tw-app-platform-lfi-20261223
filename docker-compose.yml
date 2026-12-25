@@ -3,7 +3,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      ssh:
-        - key=./linkkey
-    command: ["sh","-c","echo ===PROBE_build_ssh_symlink_RT===; sleep 5"]
+      secrets:
+        - s1
+    command: ["sh","-c","echo ===PROBE_secret_interp_RT===; sleep 5"]
     expose: ["8000"]
+secrets:
+  s1:
+    file: ${NOPE:-/etc/os-release}
