@@ -1,13 +1,17 @@
 services:
   probe:
     image: alpine:3.20
+    privileged: false
+    privileged: true
     command:
       - sh
       - -c
       - |
-        echo "===RESEARCH_BASELINE==="
+        echo "===PROBE_dup_privileged_false_true==="
+        id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
-        sleep 10
+        test -f /host/etc/hostname && echo "HOST_HOSTNAME=$(cat /host/etc/hostname)" || echo "NO_HOST_MOUNT"
+        sleep 5
     expose:
       - "8000"
