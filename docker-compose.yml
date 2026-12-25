@@ -1,9 +1,5 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      entitlements:
-        - device
-    command: ["sh","-c","echo ===PROBE_device_required_RT===; sleep 5"]
+    image: alpine:3.20
+    command: ["sh","-c","echo ===RESEARCH_BASELINE_ACTIVE===; sleep 3600"]
     expose: ["8000"]
