@@ -1,9 +1,5 @@
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-      entitlements:
-        - device
-    command: ["sh","-c","echo ===PROBE_build_entitlements_device_RT===; sleep 5"]
+    image: alpine:3.20
+    command: ["sh","-c","echo ===PROBE_healthcheck_runtime===; sleep 30"]
     expose: ["8000"]
