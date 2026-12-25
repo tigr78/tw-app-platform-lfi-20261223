@@ -1,11 +1,15 @@
 services:
   probe:
     image: alpine:3.20
-    ports:
-      - target: 8000
-        published: 18001
-        host_ip: 127.0.0.1
-        protocol: tcp
-    command: ["sh", "-c", "echo ===PROBE_ports_host_ip===; sleep 5"]
+    env_file:
+      - path: /etc/os-release
+        required: true
+    command:
+      - sh
+      - -c
+      - |
+        echo "===PROBE_env_file_obj_osrelease==="
+        env | sort
+        sleep 5
     expose:
       - "8000"
