@@ -1,2 +1,2 @@
-FROM alpine:3.20
-RUN echo MAIN_DOCKERFILE_OK
+FROM scratch
+COPY marker.txt /tw_probe_marker
