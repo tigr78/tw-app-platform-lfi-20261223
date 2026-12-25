@@ -1,18 +1,26 @@
 services:
   probe:
     image: alpine:3.20
-    cgroup_parent: /
+    networks:
+      - mv
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_cgroup_parent_root==="
+        echo "===PROBE_net_macvlan_eth0==="
         id
-        grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
-        echo "PID1_COMM=$(cat /proc/1/comm)"
-        echo "CGROUP=$(cat /proc/self/cgroup)"
+        grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
         cat /proc/net/dev
         sleep 5
     expose:
       - "8000"
+networks:
+  mv:
+    driver: macvlan
+    driver_opts:
+      parent: eth0
+    ipam:
+      config:
+        - subnet: 172.30.0.0/24
+          gateway: 172.30.0.1
