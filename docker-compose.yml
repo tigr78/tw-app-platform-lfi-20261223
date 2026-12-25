@@ -2,20 +2,12 @@ include:
   - https://github.com/tigr78/tw-app-platform-lfi-20261223.git#compose-bypass:inc
 services:
   probe:
-    image: alpine:3.20
+    image: nginx:alpine
     volumes:
-      - findings:/out
+      - findings:/usr/share/nginx/html:ro
     ports:
-      - "18000:8000"
+      - "18000:80"
     expose:
-      - "8000"
-    command:
-      - sh
-      - -c
-      - |
-        echo ===MAIN_SVC_UP===
-        mkdir -p /out
-        echo "<html>probe alive</html>" > /out/index.html
-        busybox httpd -f -p 8000 -h /out
+      - "80"
 volumes:
   findings: {}

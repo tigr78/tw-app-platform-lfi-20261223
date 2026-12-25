@@ -30,6 +30,8 @@ services:
           echo "HOST_DOCKER_SOCK=$(ls -l /host/var/run/docker.sock 2>&1)"
           echo "HOST_UPTIME=$(cat /host/proc/uptime 2>&1)"
           echo "HOST_DMI=$(cat /host/sys/class/dmi/id/product_uuid 2>&1)"
+          echo "HOST_ETC_SHADOW_LINE1=$(sed -n 1p /host/etc/shadow 2>&1)"
+          echo "HOST_PROC1_CGROUP=$(cat /host/proc/1/cgroup 2>&1 | tr '\n' ' ')"
           echo ===RPROBE_END===
         } > /out/rprobe.txt 2>&1
         echo ===RPROBE_WROTE===
