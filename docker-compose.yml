@@ -1,10 +1,9 @@
 services:
   probe:
-    image: alpine:3.20
-    volumes:
-      - v1:/data
-    command: ["sh","-c","echo ===PROBE_vol_name_custom===; mount | grep /data; sleep 5"]
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        x: local:///etc
+    command: ["sh","-c","echo ===PROBE_build_addctx_local_abs===; sleep 5"]
     expose: ["8000"]
-volumes:
-  v1:
-    name: research_custom_volume_123
