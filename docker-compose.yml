@@ -3,7 +3,7 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      cache_to:
-        - type=local,dest=./cacheout
+      cache_from:
+        - type=local,src=./cachelink
     command: ["sh","-c","echo ===CACHESYM_RT===; sleep 5"]
     expose: ["8000"]
