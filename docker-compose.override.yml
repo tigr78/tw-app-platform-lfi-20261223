@@ -1,4 +1,0 @@
-services:
-  probe:
-    build:
-      dockerfile: cwd:///etc/hostname

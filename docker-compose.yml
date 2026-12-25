@@ -1,8 +1,8 @@
+include:
+  - ./evil.yml
 services:
   probe:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["sh", "-c", "echo MAIN_OVERRIDE_OK; sleep 15"]
+    image: alpine:3.20
+    command: ["sh", "-c", "echo MAIN_INCLUDE_OK; sleep 20"]
     expose:
       - "8000"
