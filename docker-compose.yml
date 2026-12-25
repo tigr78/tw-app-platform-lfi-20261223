@@ -7,7 +7,7 @@ services:
       - sh
       - -c
       - |
-        echo "===PROBE_net_name_host==="
+        echo "===PROBE_net_name_bridge==="
         id
         grep -E '^(CapEff|Seccomp):' /proc/1/status
         echo "IFACES=$(ls /sys/class/net | tr '\n' ' ')"
@@ -17,4 +17,4 @@ services:
       - "8000"
 networks:
   net1:
-    name: host
+    name: bridge
