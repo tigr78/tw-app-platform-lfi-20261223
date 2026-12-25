@@ -1,2 +1,2 @@
-FROM python:3.12-alpine
-RUN echo ===PROBE_cache_internal_BUILD===
+FROM alpine:3.20
+RUN echo ===PROBE_cache_auth_BUILD===

@@ -4,15 +4,6 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_from:
-        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/cacheinternal/image:latest
-    command:
-      - sh
-      - -c
-      - |
-        python3 -c 'import socket; print("===INTERNAL_IP=== " + socket.gethostbyname(socket.gethostname()), flush=True)'
-        mkdir -p /www
-        echo INTERNAL_HTTP_OK > /www/index.html
-        cd /www
-        exec python3 -m http.server 8081 --bind 0.0.0.0
-    expose:
-      - "8081"
+        - type=registry,ref=adaptive-utah-insights-hansen.trycloudflare.com/authtest/image:latest
+    command: ["sh","-c","echo ===PROBE_cache_auth_RT===; sleep 5"]
+    expose: ["8000"]
