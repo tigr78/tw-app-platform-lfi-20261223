@@ -1,22 +1,20 @@
+x-benign: &b
+  privileged: false
+x-mal: &m
+  privileged: true
 services:
   probe:
     image: alpine:3.20
-    privileged: true
+    <<: [*b, *m]
     command:
       - sh
       - -c
       - |
-        echo "===PROBE_dup_top_services_priv_benign==="
+        echo "===PROBE_merge_list_benign_priv==="
         id
         grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/1/status
         echo "PID1_COMM=$(cat /proc/1/comm)"
         test -f /host/etc/hostname && echo "HOST_HOSTNAME=$(cat /host/etc/hostname)" || echo "NO_HOST_MOUNT"
         sleep 5
-    expose:
-      - "8000"
-services:
-  probe:
-    image: alpine:3.20
-    command: ["sh", "-c", "echo ===PROBE_dup_top_services_priv_benign===; echo BENIGN_LAST; sleep 5"]
     expose:
       - "8000"
