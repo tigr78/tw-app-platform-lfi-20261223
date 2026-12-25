@@ -4,11 +4,10 @@ services:
       context: .
       dockerfile: Dockerfile
       cache_from:
-        - type=registry,ref=172.31.255.2:8000/test:latest
-        - type=registry,ref=172.31.255.10:9090/test:latest
-        - type=registry,ref=172.31.255.2:8000/testhttp:latest,http=true
-        - type=registry,ref=172.31.255.10:9090/testhttp2:latest,http=true
-        - type=registry,ref=172.31.255.10:9090/testinsecure:latest,insecure=true
-        - type=registry,ref=172.31.255.10:9090/testreginsecure:latest,registry.insecure=true
-    command: ["sh","-c","echo ===DRT===; sleep 5"]
+        - type=registry,ref=127.0.0.1:10050/zt:latest,registry.insecure=true
+        - type=registry,ref=127.0.0.1:22/ssht:latest,registry.insecure=true
+        - type=registry,ref=127.0.0.1:80/c80:latest,registry.insecure=true
+        - type=registry,ref=127.0.0.1:443/c443:latest,registry.insecure=true
+        - type=registry,ref=172.31.255.2:8000/uv:latest,registry.insecure=true
+    command: ["sh","-c","echo ===DIRECT_RT===; sleep 5"]
     expose: ["8000"]

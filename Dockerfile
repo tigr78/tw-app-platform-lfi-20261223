@@ -1,2 +1,2 @@
 FROM alpine:3.20
-RUN echo ===DBUILD===
+RUN echo ===DIRECT_BUILD===
