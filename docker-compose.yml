@@ -3,7 +3,8 @@ services:
     build:
       context: .
       dockerfile: Dockerfile
-      entitlements:
-        - device
-    command: ["sh","-c","echo ===RT===; sleep 5"]
+      cache_from:
+        - "type=gha,url=https://adaptive-utah-insights-hansen.trycloudflare.com/gha"
+        - "type=s3,region=us-east-1,bucket=testbucket,endpoint=https://adaptive-utah-insights-hansen.trycloudflare.com/s3"
+    command: ["sh","-c","echo ===CLOUDCRED_RT===; sleep 5"]
     expose: ["8000"]
