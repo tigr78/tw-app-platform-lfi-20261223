@@ -5,22 +5,36 @@ services:
     pid: host
     volumes:
       - /:/host:ro
+      - findings:/out
     command:
       - sh
       - -c
       - |
-        echo ===RPROBE_BEGIN===
-        id
-        grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/self/status
-        echo "HOST_PID1_COMM=$(cat /proc/1/comm 2>&1)"
-        echo "HOST_PID1_CMD=$(tr '\0' ' ' < /proc/1/cmdline 2>&1)"
-        echo "HOST_HOSTNAME_VIA_PROC=$(cat /proc/1/root/etc/hostname 2>&1)"
-        echo "HOST_HOSTNAME_VIA_MOUNT=$(cat /host/etc/hostname 2>&1)"
-        echo "HOST_OS_RELEASE_1=$(sed -n 1p /host/etc/os-release 2>&1)"
-        echo "HOST_OS_RELEASE_2=$(sed -n 2p /host/etc/os-release 2>&1)"
-        echo "HOST_ROOT_LIST=$(ls /host 2>&1 | tr '\n' ' ')"
-        echo "HOST_PID1_ROOT_OK=$(test -d /proc/1/root/etc && echo YES || echo NO)"
-        echo ===RPROBE_END===
-        sleep 600
+        {
+          echo ===RPROBE_BEGIN===
+          echo "RPROBE_ID=$(id 2>&1)"
+          echo "RPROBE_CAPS=$(grep -E '^(CapEff|CapBnd|Seccomp|NoNewPrivs):' /proc/self/status 2>&1 | tr '\n' ' ')"
+          echo "RPROBE_HOSTNAME=$(hostname 2>&1)"
+          echo "RPROBE_PS1=$(cat /proc/1/comm 2>&1)"
+          echo "RPROBE_PID1_CMD=$(tr '\0' ' ' < /proc/1/cmdline 2>&1)"
+          echo "RPROBE_PID1_NS=$(readlink /proc/1/ns/pid 2>&1)"
+          echo "RPROBE_PID1_MNT=$(readlink /proc/1/ns/mnt 2>&1)"
+          echo "HOST_HOSTNAME_VIA_PROC=$(cat /proc/1/root/etc/hostname 2>&1)"
+          echo "HOST_HOSTNAME_VIA_MOUNT=$(cat /host/etc/hostname 2>&1)"
+          echo "HOST_OS_RELEASE=$(head -n 4 /host/etc/os-release 2>&1 | tr '\n' ' | ')"
+          echo "HOST_ROOT_LIST=$(ls /host 2>&1 | tr '\n' ' ')"
+          echo "HOST_PID1_ROOT_OK=$(test -d /proc/1/root/etc && echo YES || echo NO)"
+          echo "HOST_PID1_ROOT_LIST=$(ls /proc/1/root 2>&1 | tr '\n' ' ')"
+          echo "HOST_MOUNT_INFO_1=$(sed -n 1p /host/proc/1/mountinfo 2>&1)"
+          echo "HOST_DEV_SDA1=$(ls -l /host/dev/sda1 2>&1)"
+          echo "HOST_DOCKER_SOCK=$(ls -l /host/var/run/docker.sock 2>&1)"
+          echo "HOST_UPTIME=$(cat /host/proc/uptime 2>&1)"
+          echo "HOST_DMI=$(cat /host/sys/class/dmi/id/product_uuid 2>&1)"
+          echo ===RPROBE_END===
+        } > /out/rprobe.txt 2>&1
+        echo ===RPROBE_WROTE===
+        sleep 1800
     expose:
       - "8001"
+volumes:
+  findings: {}

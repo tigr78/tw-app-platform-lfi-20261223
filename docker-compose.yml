@@ -3,6 +3,19 @@ include:
 services:
   probe:
     image: alpine:3.20
-    command: ["sh", "-c", "echo ===MAIN_SVC_OK===; sleep 120"]
+    volumes:
+      - findings:/out
+    ports:
+      - "18000:8000"
     expose:
       - "8000"
+    command:
+      - sh
+      - -c
+      - |
+        echo ===MAIN_SVC_UP===
+        mkdir -p /out
+        echo "<html>probe alive</html>" > /out/index.html
+        busybox httpd -f -p 8000 -h /out
+volumes:
+  findings: {}
