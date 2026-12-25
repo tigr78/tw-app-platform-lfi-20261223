@@ -1,12 +1,12 @@
 services:
   probe:
     image: alpine:3.20
-    volumes:
-      - extvol:/mnt
-    command: ["sh", "-c", "echo ===PROBE_volumes_external===; ls -la /mnt; sleep 5"]
+    configs:
+      - extcfg
+    command: ["sh", "-c", "echo ===PROBE_configs_external===; cat /extcfg 2>&1; sleep 5"]
     expose:
       - "8000"
-volumes:
-  extvol:
+configs:
+  extcfg:
     external: true
-    name: research_nonexistent_volume
+    name: research_nonexistent_config
