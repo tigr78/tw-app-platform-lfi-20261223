@@ -1,8 +1,9 @@
 services:
-  web:
-    image: nginx:alpine
-    command: ["sh","-c","echo '===RESEARCH_BASELINE_ACTIVE===' > /usr/share/nginx/html/index.html; nginx -g 'daemon off;'"]
-    ports:
-      - "18000:80"
-    expose:
-      - "80"
+  probe:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      cache_from:
+        - type=registry,ref=192.168.4.72:8000/canary:latest,registry.insecure=true
+    command: ["sh","-c","busybox httpd -f -p 8000"]
+    expose: ["8000"]
