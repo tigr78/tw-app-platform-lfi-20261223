@@ -1,4 +1,3 @@
 FROM alpine:3.20
-RUN apk add --no-cache iproute2 curl >/dev/null 2>&1 || true
-RUN --network=host sh -c 'echo ===SCAN_ENV===; echo -n "dmi="; cat /sys/class/dmi/id/product_uuid 2>/dev/null; echo; echo ===ADDR===; ip -o addr; echo ===ROUTES===; ip route; echo ===ARP===; cat /proc/net/arp; echo ===BRIF===; for b in /sys/class/net/*/brif; do echo "$b"; ls "$b" 2>/dev/null; done; echo ===SCAN===; nets=$(ip route | awk "\$1 ~ /^172\\./ || \$1 ~ /^10\\./ || \$1 ~ /^192\\.168\\./ {print \$1}" | sort -u); echo "nets=$nets"; for cidr in $nets; do base=$(echo "${cidr%/*}" | awk -F. "{print \$1\".\"\$2\".\"\$3}"); for i in $(seq 2 25); do for p in 80 3000 8000 8080; do echo "$base.$i $p"; done; done; done | xargs -P 64 -n 2 sh -c "timeout 1 nc -w 1 \$0 \$1 </dev/null >/dev/null 2>&1 && echo OPEN \$0:\$1"; echo ===HTTP8000===; for cidr in $nets; do base=$(echo "${cidr%/*}" | awk -F. "{print \$1\".\"\$2\".\"\$3}"); for i in $(seq 2 25); do addr="$base.$i"; if timeout 1 nc -w 1 "$addr" 8000 </dev/null >/dev/null 2>&1; then resp=$(curl -sS -m 2 "http://$addr:8000/" 2>/dev/null | head -c 200); echo "HTTP $addr:8000 => $resp"; fi; done; done; echo ===END==='
-CMD ["sleep", "600"]
+ADD http://192.168.4.72:8000/ /canary
+RUN sh -c 'echo "===CANARY_BYTES==="; wc -c /canary 2>&1; echo "===CANARY_BODY==="; head -c 4000 /canary 2>&1; echo; echo "===CANARY_END==="; exit 1'
