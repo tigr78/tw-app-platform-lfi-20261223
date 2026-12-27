@@ -1,6 +1,5 @@
 services:
-  inspect:
+  probe:
     build:
-      context: .
-      dockerfile: Dockerfile
-    command: ["sleep", "60"]
+      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
+      dockerfile: cwd:///sys/class/dmi/id/chassis_asset_tag
