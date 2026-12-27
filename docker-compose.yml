@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///run/timeweb/source-policy.json
+      dockerfile: cwd:///run/timeweb/buildkit-source-policy.json
