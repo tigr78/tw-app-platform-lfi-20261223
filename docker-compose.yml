@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/48/fdinfo/2
+      dockerfile: cwd:///proc/48/fdinfo/3
