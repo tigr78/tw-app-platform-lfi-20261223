@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///root/.aws/credentials
+      dockerfile: cwd:///root/.config/gcloud/application_default_credentials.json
