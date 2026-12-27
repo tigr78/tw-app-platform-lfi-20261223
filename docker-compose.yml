@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/33/cwd/metadata.json
+      dockerfile: cwd:///docker_compose/9a876532-90b4-45f2-afdb-f7759c6d2ecf/.env
