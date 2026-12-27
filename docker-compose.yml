@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///usr/local/share/ca-certificates/timeweb.crt
+      dockerfile: cwd:///usr/local/share/ca-certificates/timeweb-ca.crt
