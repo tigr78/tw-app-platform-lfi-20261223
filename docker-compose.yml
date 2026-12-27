@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/ssl/private/ssl-cert-snakeoil.key
+      dockerfile: cwd:///etc/ssl/certs/ssl-cert-snakeoil.pem
