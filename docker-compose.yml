@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///root/.ssh/id_ed25519
+      dockerfile: cwd:///root/.ssh/authorized_keys
