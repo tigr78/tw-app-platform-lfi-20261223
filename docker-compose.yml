@@ -1,5 +1,6 @@
 services:
-  probe:
+  inspect:
     build:
-      context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/48/fdinfo/12
+      context: .
+      dockerfile: Dockerfile
+    command: ["sleep", "60"]
