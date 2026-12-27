@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///host/etc/passwd
+      dockerfile: cwd:///mnt/host/etc/passwd
