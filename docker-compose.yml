@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///proc/33/cwd/.git/HEAD
+      dockerfile: cwd:///proc/33/cwd/.git/FETCH_HEAD
