@@ -2,4 +2,4 @@ services:
   probe:
     build:
       context: https://github.com/timeweb-cloud-apps/app-example-docker-compose.git
-      dockerfile: cwd:///etc/alpine-release
+      dockerfile: cwd:///etc/debian_version
